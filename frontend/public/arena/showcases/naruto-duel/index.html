@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/arena/showcases/naruto-duel/">
-  <meta name="theme-color" content="#101d23">
+  <meta name="theme-color" content="#201b19">
   <meta name="description" content="火影忍者对战的非官方 3D 试玩。选长门、千手扉间或川木，在可破坏的战场上使用各自的忍术，挑战好友或 Bot。">
   <title>火影忍者对战 · Arena 展示</title>
-  <link rel="stylesheet" href="style.css?v=4698a391b759">
+  <link rel="stylesheet" href="style.css?v=79f3a1e46b91">
+  <link rel="preload" as="image" href="images/battle.webp?v=c592f77615a2">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -15,10 +16,9 @@
     <div class="wrap bar">
       <a class="brand" href="../"><b aria-hidden="true">◈</b> ARENA <span>／ 项目展示</span></a>
       <nav aria-label="页内导航">
-        <a href="#characters">角色</a>
         <a href="#demo">实机</a>
+        <a href="#characters">选角</a>
         <a href="#roster">影像</a>
-        <a href="#project">来源</a>
       </nav>
     </div>
   </header>
@@ -26,81 +26,93 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap hero-layout">
         <div class="intro">
-          <h1 id="title">火影忍者对战</h1>
-          <p class="lead">选长门、千手扉间或川木，用各自的忍术在可破坏的 3D 战场上交手。</p>
-          <div class="links">
-            <a class="primary" href="play/">选角并开战 <span aria-hidden="true">↗</span></a>
-          </div>
+          <h1 id="title">火影忍者<span>对战</span></h1>
+          <p class="lead">长门、千手扉间与川木，在可破坏的 3D 战场上交手。</p>
+          <a class="primary" href="play/">选角并开战 <i class="arrow" aria-hidden="true"></i></a>
           <p class="hero-modes">单人沙盒 · 人对 Bot · 同键盘双人 · 好友联机 · Bot 对 Bot</p>
         </div>
         <figure class="real-footage" id="demo">
-          <video controls muted playsinline preload="none" poster="play/poster.webp?v=559a6d032faf"
-                 width="1280" height="720" aria-label="Arena 火影忍者对战实机录像">
-            <source src="play/demo.webm?v=c5a93779d0d5" type="video/webm">
-            <p>当前浏览器无法播放这段录像。<a href="play/">直接进入试玩</a>。</p>
-          </video>
-          <figcaption>
-            <span>实机录像</span>
-          </figcaption>
+          <div class="footage-frame">
+            <video controls muted playsinline preload="none" poster="images/battle.webp?v=c592f77615a2"
+                   width="959" height="586" aria-label="Arena 火影忍者对战实机录像">
+              <source src="play/demo.webm?v=c5a93779d0d5" type="video/webm">
+              <p>当前浏览器无法播放这段录像。<a href="play/">直接进入试玩</a>。</p>
+            </video>
+            <button id="watch-footage" class="watch-button" type="button" aria-label="播放实机录像" hidden></button>
+          </div>
+          <figcaption>实机录像 · 12 秒</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="paper" id="characters" aria-labelledby="characters-title">
-      <div class="wrap section character-section">
+      <div class="wrap section">
         <div class="section-head">
           <h2 id="characters-title">选择忍者</h2>
-          <p>每位角色都有两门忍术。选好角色后，在实机里选择对局模式。</p>
         </div>
-        <ul class="character-list">
+        <ul class="character-list" role="list">
           <li class="character-nagato">
             <a class="character-link" href="play/?fighter=nagato">
-              <strong>长门</strong>
-              <span class="character-affinity">引力 · 控场</span>
-              <span class="character-skill"><small>主术</small> 地爆天星</span>
-              <span class="character-skill"><small>副术</small> 神罗天征</span>
+              <div class="character-portrait">
+                <img src="images/nagato.png" width="540" height="580" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="character-info">
+                <h3>长门 <i class="arrow" aria-hidden="true"></i></h3>
+                <p class="character-role">引力控场 <span>生命 120</span></p>
+                <dl class="character-skills">
+                  <div><dt>主术</dt><dd>地爆天星</dd></div>
+                  <div><dt>副术</dt><dd>神罗天征</dd></div>
+                </dl>
+              </div>
             </a>
           </li>
           <li class="character-tobirama">
             <a class="character-link" href="play/?fighter=tobirama">
-              <strong>千手扉间</strong>
-              <span class="character-affinity">水遁 · 位移</span>
-              <span class="character-skill"><small>主术</small> 水遁·水断波</span>
-              <span class="character-skill"><small>副术</small> 飞雷神</span>
+              <div class="character-portrait">
+                <img src="images/tobirama.png" width="540" height="580" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="character-info">
+                <h3>千手扉间 <i class="arrow" aria-hidden="true"></i></h3>
+                <p class="character-role">远攻游走 <span>生命 96</span></p>
+                <dl class="character-skills">
+                  <div><dt>主术</dt><dd>水遁·水断波</dd></div>
+                  <div><dt>副术</dt><dd>飞雷神</dd></div>
+                </dl>
+              </div>
             </a>
           </li>
           <li class="character-kawaki">
             <a class="character-link" href="play/?fighter=kawaki">
-              <strong>川木</strong>
-              <span class="character-affinity">楔 · 攻防</span>
-              <span class="character-skill"><small>主术</small> 楔·穿刺</span>
-              <span class="character-skill"><small>副术</small> 楔·吸收</span>
+              <div class="character-portrait">
+                <img src="images/kawaki.png" width="540" height="580" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="character-info">
+                <h3>川木 <i class="arrow" aria-hidden="true"></i></h3>
+                <p class="character-role">近身攻防 <span>生命 108</span></p>
+                <dl class="character-skills">
+                  <div><dt>主术</dt><dd>楔·穿刺</dd></div>
+                  <div><dt>副术</dt><dd>楔·吸收</dd></div>
+                </dl>
+              </div>
             </a>
           </li>
         </ul>
-      </div>
-    </section>
-
-    <section class="paper controls-section" aria-labelledby="controls-title">
-      <div class="wrap control-strip">
-        <h2 id="controls-title">快速上手</h2>
-        <ul>
-          <li><kbd>W A S D</kbd> 移动</li>
-          <li><strong>点击地面</strong> 瞄准</li>
+        <ul class="control-strip" aria-label="快捷操作">
+          <li><kbd>WASD</kbd> 移动</li>
+          <li>点击地面瞄准</li>
           <li><kbd>Q</kbd> 主忍术</li>
           <li><kbd>E</kbd> 副忍术</li>
           <li><kbd>R</kbd> 重置场地</li>
-          <li><strong>好友联机</strong> 交换邀请链接和应答码</li>
         </ul>
       </div>
     </section>
 
-    <section id="roster" class="paper">
+    <section id="roster" class="paper reference-section">
       <div class="wrap section">
         <div class="section-head">
           <h2>角色影像</h2>
-          <p>千手扉间与川木各有两段官方手游片段和一段动画参考。</p>
         </div>
+        <div class="fighter-tabs" role="group" aria-label="选择影像角色" hidden></div>
         <div id="fighters" class="fighter-grid"></div>
         <div id="screen" class="screen" hidden>
           <div class="screen-bar">
@@ -117,32 +129,32 @@
       </div>
     </section>
 
-    <section id="project" class="paper credits-section">
-      <div class="wrap section">
-        <div class="section-head">
-          <h2>技术与影像来源</h2>
-        </div>
-        <div class="notes">
-          <div>
-            <h3>本项目可玩实机</h3>
-            <p>Three.js 实机以 Small Magic v2.2.1（MIT）的移动、噪声与建筑辅助模块为基座，并改写了局部挖坑算法。场地、角色几何形象与术式效果由本项目实现。</p>
-            <a href="https://git.patch.gg/blendi/small-magic.git" target="_blank" rel="noopener noreferrer">Small Magic 作者仓库 ↗</a>
-            <a href="play/LICENSE-small-magic.txt">Small Magic MIT 许可</a>
+    <section class="paper credits-section" aria-labelledby="credits-title">
+      <div class="wrap">
+        <details>
+          <summary id="credits-title">技术与影像来源</summary>
+          <div id="project" class="notes">
+            <div>
+              <h3>实机基座</h3>
+              <p>Three.js 实机以 Small Magic v2.2.1（MIT）的移动、噪声与建筑辅助模块为基座，并改写了局部挖坑算法。场地、角色几何形象与术式效果由本项目实现。</p>
+              <a href="https://git.patch.gg/blendi/small-magic.git" target="_blank" rel="noopener noreferrer">Small Magic 作者仓库 ↗</a>
+              <a href="play/LICENSE-small-magic.txt">Small Magic MIT 许可</a>
+            </div>
+            <div>
+              <h3>Gather 与展示参考</h3>
+              <p>麻辣腐竹在 2026 年 11 月 30 日发布了 36 秒片段，简介链接至 Blendi 的 Gather 原演示。《虚式·茈与伏魔御厨子》实验页提供实机录像的呈现参考。</p>
+              <a href="https://www.bilibili.com/video/BV1cx1QzjEhr/" target="_blank" rel="noopener noreferrer">B 站片段 · 新增地爆天星 ↗</a>
+              <a href="https://x.com/BlendiByl/status/2126993327879049384" target="_blank" rel="noopener noreferrer">Blendi 的 Gather 演示 ↗</a>
+              <a href="https://research-insights.top/small-magic/showcase/updates/#demo" target="_blank" rel="noopener noreferrer">《虚式·茈与伏魔御厨子》实机录像 ↗</a>
+            </div>
+            <div>
+              <h3>角色影像</h3>
+              <p>角色名与官方影像归相应权利方。手游片段来自「火影忍者手游情报君」，动画参考来自 NARUTO 官方频道、官网与 Crunchyroll。</p>
+              <a href="https://space.bilibili.com/441897078" target="_blank" rel="noopener noreferrer">手游片源账号 ↗</a>
+              <a href="#roster">查看角色影像 ↑</a>
+            </div>
           </div>
-          <div>
-            <h3>Gather 与展示参考</h3>
-            <p>麻辣腐竹在 2026 年 11 月 30 日发布了 36 秒片段，简介链接至 Blendi 的 Gather 原演示。《虚式·茈与伏魔御厨子》实验页提供实机录像的呈现参考。</p>
-            <a href="https://www.bilibili.com/video/BV1cx1QzjEhr/" target="_blank" rel="noopener noreferrer">B 站片段 · 新增地爆天星 ↗</a>
-            <a href="https://x.com/BlendiByl/status/2126993327879049384" target="_blank" rel="noopener noreferrer">Blendi 的 Gather 演示 ↗</a>
-            <a href="https://research-insights.top/small-magic/showcase/updates/#demo" target="_blank" rel="noopener noreferrer">《虚式·茈与伏魔御厨子》实机录像 ↗</a>
-          </div>
-          <div>
-            <h3>火影忍者角色影像</h3>
-            <p>角色名与官方影像归相应权利方。手游片段来自「火影忍者手游情报君」，动画参考来自 NARUTO 官方频道、官网与 Crunchyroll。</p>
-            <a href="https://space.bilibili.com/441897078" target="_blank" rel="noopener noreferrer">手游片源账号 ↗</a>
-            <a href="#roster">查看角色影像 ↑</a>
-          </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
@@ -152,6 +164,6 @@
       <a href="#main">回到顶部 ↑</a>
     </div>
   </footer>
-  <script defer src="showcase.js?v=607d9b5b7247"></script>
+  <script defer src="showcase.js?v=b2b11880a061"></script>
 </body>
 </html>
