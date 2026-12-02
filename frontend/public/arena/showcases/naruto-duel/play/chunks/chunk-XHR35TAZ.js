@@ -1,4 +1,4 @@
-import{P as D,R as B,d as z,e as R,f as P,i as M,n as E}from"./chunk-ZKMX23SB.js";import{a as p}from"./chunk-4EBUER3D.js";var y=16,L=65535,$=`
+import{P as D,R as B,d as z,e as R,f as P,i as M,n as E}from"./chunk-AO4QRSUF.js";import{a as p}from"./chunk-XC2ZW2CN.js";var y=16,L=65535,$=`
 @compute @workgroup_size(64)
 fn nearest(@builtin(global_invocation_id) id: vec3u) {
   let b = id.x;

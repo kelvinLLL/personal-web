@@ -1,82 +1,42 @@
 // Load an official source player only when its clip is opened.
-const fighters = [
-  {
-    name: '千手扉间',
-    form: '永夜逐光',
-    note: '看刀锋划过的水线，以及突进落点。',
-    cover: 'https://i0.hdslb.com/bfs/archive/02d06753561fd96ea168b0edca2521a0cc0fe790.jpg',
-    anime: {
-      episode: '《疾风传》第 379 集〈突破口〉（通算第 599 话）',
-      scene: '看扉间与水门如何配合换位，为队友制造出手的空隙。',
-      guide: 'https://naruto-official.com/en/anime/naruto2/list/01_823',
-      watch: 'https://www.crunchyroll.com/watch/GYWEXZXEY/an-opening',
-      clip: {
-        youtube: '8O7k3Zs5dNA',
-        publisher: 'NARUTO / BORUTO Official Channel',
-        date: '2026.09.04',
-        start: 55,
-        end: 103,
-        title: '官方人物导读 · 二代目火影',
-      },
+const tobirama = {
+  name: '千手扉间',
+  form: '永夜逐光',
+  note: '看刀锋划过的水线，以及突进落点。',
+  cover: 'https://i0.hdslb.com/bfs/archive/02d06753561fd96ea168b0edca2521a0cc0fe790.jpg',
+  anime: {
+    episode: '《疾风传》第 379 集〈突破口〉（通算第 599 话）',
+    scene: '看扉间与水门如何配合换位，为队友制造出手的空隙。',
+    guide: 'https://naruto-official.com/en/anime/naruto2/list/01_823',
+    watch: 'https://www.crunchyroll.com/watch/GYWEXZXEY/an-opening',
+    clip: {
+      youtube: '8O7k3Zs5dNA',
+      publisher: 'NARUTO / BORUTO Official Channel',
+      date: '2026.09.04',
+      start: 55,
+      end: 103,
+      title: '官方人物导读 · 二代目火影',
     },
-    films: [
-      {
-        bv: 'BV1JjyxzYET3',
-        cid: 43769791984,
-        date: '2026.11.20',
-        start: 12,
-        end: 40,
-        title: '登场影像 · 刀锋与潮涌',
-      },
-      {
-        bv: 'BV1UPsP6pETC',
-        cid: 43652680548,
-        date: '2026.11.16',
-        start: 190,
-        end: 210,
-        title: '技能实录 · 水刃挥击',
-      },
-    ],
   },
-  {
-    name: '川木',
-    form: '楔二',
-    note: '看楔印展开后的近身压制与形态变化。',
-    cover: 'https://i0.hdslb.com/bfs/archive/daa5dae59d6614b174a53f0ab8f627ceb20638ef.jpg',
-    anime: {
-      episode: '《博人传》第 189 集〈共鸣〉',
-      scene: '看川木与我娄（Garo）交手时，怎样在近身交换中衔接身体变化与反击。',
-      guide: 'https://naruto-official.com/en/anime/boruto/list/01_1133',
-      watch: 'https://www.crunchyroll.com/watch/GK9U3ZP4G/resonance',
-      clip: {
-        youtube: 'iEiM-xn-baE',
-        publisher: 'Crunchyroll',
-        date: '2021.03.08',
-        start: 0,
-        end: 106,
-        title: '动画战斗 · 川木对我娄',
-      },
+  films: [
+    {
+      bv: 'BV1JjyxzYET3',
+      cid: 43769791984,
+      date: '2026.11.20',
+      start: 12,
+      end: 40,
+      title: '登场影像 · 刀锋与潮涌',
     },
-    films: [
-      {
-        bv: 'BV1RwWm6SEMm',
-        cid: 43523047551,
-        date: '2026.11.11',
-        start: 5,
-        end: 22,
-        title: '登场情报 · 楔二状态',
-      },
-      {
-        bv: 'BV1KYx16BEG1',
-        cid: 43207165612,
-        date: '2026.10.31',
-        start: 25,
-        end: 44,
-        title: '技能实录 · 楔印进攻',
-      },
-    ],
-  },
-];
+    {
+      bv: 'BV1UPsP6pETC',
+      cid: 43652680548,
+      date: '2026.11.16',
+      start: 190,
+      end: 210,
+      title: '技能实录 · 水刃挥击',
+    },
+  ],
+};
 const el = (id) => document.getElementById(id);
 const stamp = (s) => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 let opener = null;
@@ -132,7 +92,7 @@ function closeFilm() {
   el('screen').hidden = true;
   opener?.focus();
 }
-for (const f of fighters) {
+function renderReference(f) {
   const card = document.createElement('article');
   card.className = 'fighter';
   const cover = document.createElement('button');
@@ -204,46 +164,12 @@ for (const f of fighters) {
   card.append(cover, body);
   el('fighters').append(card);
 }
+renderReference(tobirama);
 el('close-film').onclick = closeFilm;
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !el('screen').hidden) closeFilm();
 });
 
-// On small screens, keep the selected collection beside its player.
-const tabs = document.querySelector('.fighter-tabs');
-const phone = window.matchMedia('(max-width: 570px)');
-const filmCards = Array.from(el('fighters').querySelectorAll('.fighter'));
-let selectedFilmCard = 0;
-function updateCollections() {
-  filmCards.forEach((card, index) => {
-    card.hidden = phone.matches && index !== selectedFilmCard;
-  });
-  Array.from(tabs.children).forEach((button, index) =>
-    button.setAttribute('aria-pressed', String(index === selectedFilmCard)),
-  );
-}
-if (tabs) {
-  fighters.forEach((fighter, index) => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = fighter.name;
-    filmCards[index].id = 'films-' + index;
-    b.setAttribute('aria-controls', filmCards[index].id);
-    b.addEventListener('click', () => {
-      if (selectedFilmCard !== index && !el('screen').hidden) {
-        el('embed').replaceChildren();
-        el('screen').hidden = true;
-        opener = null;
-      }
-      selectedFilmCard = index;
-      updateCollections();
-    });
-    tabs.append(b);
-  });
-  tabs.hidden = false;
-  phone.addEventListener('change', updateCollections);
-  updateCollections();
-}
 const footage = document.querySelector('#demo video');
 const playFootage = el('watch-footage');
 if (footage && playFootage) {
@@ -272,3 +198,40 @@ if (footage && playFootage) {
   for (const event of ['play', 'pause', 'ended', 'emptied'])
     footage.addEventListener(event, syncPlay);
 }
+
+const editionKey = 'arena-naruto-engine';
+const editions = Array.from(document.querySelectorAll('input[name="character-engine"]'));
+const characterLinks = document.querySelectorAll('.character-link');
+
+function preferredEdition() {
+  const query = new URLSearchParams(location.search).get('engine');
+  if (query === 'native' || query === 'lite') return query;
+  try {
+    if (sessionStorage.getItem(editionKey) === 'lite') return 'lite';
+  } catch {}
+  return 'native';
+}
+
+function updateCharacterLinks(edition) {
+  for (const radio of editions) radio.checked = radio.value === edition;
+  for (const link of characterLinks) {
+    const target = new URL(link.href);
+    target.searchParams.set('engine', edition);
+    link.href = target.href;
+  }
+}
+
+for (const radio of editions) {
+  radio.addEventListener('change', () => {
+    if (!radio.checked) return;
+    const here = new URL(location.href);
+    here.searchParams.set('engine', radio.value);
+    history.replaceState(history.state, '', here.href);
+    try {
+      sessionStorage.setItem(editionKey, radio.value);
+    } catch {}
+    updateCharacterLinks(radio.value);
+  });
+}
+updateCharacterLinks(preferredEdition());
+window.addEventListener('pageshow', () => updateCharacterLinks(preferredEdition()));

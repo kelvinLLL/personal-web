@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/arena/showcases/naruto-duel/">
   <meta name="theme-color" content="#201b19">
-  <meta name="description" content="火影忍者对战的非官方 3D 试玩。选长门、千手扉间或川木，在可破坏的战场上使用各自的忍术，挑战好友或 Bot。">
+  <meta name="description" content="火影忍者对战的非官方 3D 试玩。选长门、千手扉间或宇智波斑，在可破坏的战场上使用各自的忍术，挑战好友或 Bot。">
   <title>火影忍者对战 · Arena 展示</title>
-  <link rel="stylesheet" href="style.css?v=963e3589ba15">
-  <link rel="preload" as="image" href="images/native-cover.webp?v=1b2119cd9e62">
+  <link rel="stylesheet" href="style.css?v=b0266cd2af5e">
+  <link rel="preload" as="image" href="images/native-cover.webp?v=027664c13453">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -18,7 +18,7 @@
       <nav aria-label="页内导航">
         <a href="#demo">实机</a>
         <a href="#characters">选角</a>
-        <a href="#roster">影像</a>
+        <a href="#roster">资料</a>
       </nav>
     </div>
   </header>
@@ -27,38 +27,43 @@
       <div class="wrap hero-layout">
         <div class="intro">
           <h1 id="title">火影忍者<span>对战</span></h1>
-          <p class="lead">长门、千手扉间与川木，在可破坏的 3D 战场上交手。</p>
+          <p class="lead">长门、千手扉间与宇智波斑，在可破坏的 3D 战场上交手。</p>
           <div class="engine-actions">
-            <a class="primary" href="play/?engine=native">进入引擎版 <i class="arrow" aria-hidden="true"></i></a>
+            <a class="primary" href="play/?engine=native">进入正式版 <i class="arrow" aria-hidden="true"></i></a>
             <a class="lite-link" href="play/?engine=lite">轻量试玩 <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="edition-note">引擎版使用 WebGPU 演算建筑断裂和碎石碰撞。轻量版适合快速试招，两版共用对战规则。</p>
+          <p class="edition-note">正式版基于 Small Magic v2.2.1，需要 WebGPU。轻量试玩适合快速试招，两版共用对战规则。</p>
           <p class="hero-modes">单人沙盒 · 人对 Bot · 同键盘双人 · 好友联机 · Bot 对 Bot</p>
         </div>
         <figure class="real-footage" id="demo">
           <div class="footage-frame">
-            <video controls muted playsinline preload="none" poster="images/native-cover.webp?v=1b2119cd9e62"
-                   width="1280" height="720" aria-label="引擎版实录，长门施放地爆天星">
-              <source src="play/native.mp4?v=89126682418b" type="video/mp4">
-              <p>当前浏览器无法播放这段录像。<a href="play/">直接进入试玩</a>。</p>
+            <video controls muted playsinline preload="none" poster="images/native-cover.webp?v=027664c13453"
+                   width="1120" height="700" aria-label="正式版实机剪辑，包括三位忍者的主副术">
+              <source src="play/native.mp4?v=dd426f14f00b" type="video/mp4">
+              <p>当前浏览器无法播放这段录像。<a href="play/?engine=native">直接进入正式版</a>。</p>
             </video>
             <button id="watch-footage" class="watch-button" type="button" aria-label="播放实机录像" hidden></button>
           </div>
-          <figcaption>引擎版实录 · 地爆天星　<a href="play/battle.mp4?v=d974cddf070d">查看轻量版录像 ↗</a></figcaption>
+          <figcaption>正式版实录 · 三位忍者与六种术式 · 约 13 秒</figcaption>
         </figure>
       </div>
     </section>
 
     <section class="paper" id="characters" aria-labelledby="characters-title">
       <div class="wrap section">
-        <div class="section-head">
+        <div class="section-head character-section-head">
           <h2 id="characters-title">选择忍者</h2>
+          <fieldset class="character-engine">
+            <legend>出战版本</legend>
+            <label><input type="radio" name="character-engine" value="native" checked> 正式版</label>
+            <label><input type="radio" name="character-engine" value="lite"> 轻量试玩</label>
+          </fieldset>
         </div>
         <ul class="character-list" role="list">
           <li class="character-nagato">
-            <a class="character-link" href="play/?fighter=nagato">
+            <a class="character-link" href="play/?engine=native&amp;fighter=nagato">
               <div class="character-portrait">
-                <img src="images/nagato.png" width="540" height="580" alt="" loading="lazy" decoding="async">
+                <img src="images/nagato.png?v=52e51bfc5b41" width="540" height="580" alt="" loading="lazy" decoding="async">
               </div>
               <div class="character-info">
                 <h3>长门 <i class="arrow" aria-hidden="true"></i></h3>
@@ -71,9 +76,9 @@
             </a>
           </li>
           <li class="character-tobirama">
-            <a class="character-link" href="play/?fighter=tobirama">
+            <a class="character-link" href="play/?engine=native&amp;fighter=tobirama">
               <div class="character-portrait">
-                <img src="images/tobirama.png" width="540" height="580" alt="" loading="lazy" decoding="async">
+                <img src="images/tobirama.png?v=75cd0d2baebb" width="540" height="580" alt="" loading="lazy" decoding="async">
               </div>
               <div class="character-info">
                 <h3>千手扉间 <i class="arrow" aria-hidden="true"></i></h3>
@@ -85,17 +90,17 @@
               </div>
             </a>
           </li>
-          <li class="character-kawaki">
-            <a class="character-link" href="play/?fighter=kawaki">
+          <li class="character-madara">
+            <a class="character-link" href="play/?engine=native&amp;fighter=madara">
               <div class="character-portrait">
-                <img src="images/kawaki.png" width="540" height="580" alt="" loading="lazy" decoding="async">
+                <img src="images/madara.png?v=715a26eb84f0" width="540" height="580" alt="" loading="lazy" decoding="async">
               </div>
               <div class="character-info">
-                <h3>川木 <i class="arrow" aria-hidden="true"></i></h3>
-                <p class="character-role">近身攻防 <span>生命 108</span></p>
+                <h3>宇智波斑 <i class="arrow" aria-hidden="true"></i></h3>
+                <p class="character-role">火遁压制 <span>生命 108</span></p>
                 <dl class="character-skills">
-                  <div><dt>主术</dt><dd>楔·穿刺</dd></div>
-                  <div><dt>副术</dt><dd>楔·吸收</dd></div>
+                  <div><dt>主术</dt><dd>豪火灭却</dd></div>
+                  <div><dt>副术</dt><dd>须佐能乎·肋骨</dd></div>
                 </dl>
               </div>
             </a>
@@ -114,10 +119,23 @@
     <section id="roster" class="paper reference-section">
       <div class="wrap section">
         <div class="section-head">
-          <h2>角色影像</h2>
+          <h2>角色资料</h2>
         </div>
-        <div class="fighter-tabs" role="group" aria-label="选择影像角色" hidden></div>
-        <div id="fighters" class="fighter-grid"></div>
+        <div class="reference-layout">
+          <div id="fighters"></div>
+          <aside class="character-references" aria-label="官方角色资料">
+            <article>
+              <h3>长门</h3>
+              <p>《疾风传》动画回顾里的地爆天星。</p>
+              <a href="https://naruto-official.com/en/news/01_1333" target="_blank" rel="noopener noreferrer">NARUTO 官方动画回顾 ↗</a>
+            </article>
+            <article>
+              <h3>宇智波斑</h3>
+              <p>《疾风传》第 542 集〈宇智波斑〉。</p>
+              <a href="https://naruto-official.com/en/anime/naruto2/list/01_766" target="_blank" rel="noopener noreferrer">NARUTO 官方集目 ↗</a>
+            </article>
+          </aside>
+        </div>
         <div id="screen" class="screen" hidden>
           <div class="screen-bar">
             <h3 id="film-title" tabindex="-1"></h3>
@@ -129,7 +147,6 @@
             <a id="external" target="_blank" rel="noopener noreferrer">在哔哩哔哩观看 ↗</a>
           </div>
         </div>
-        <p class="anime-reference">长门的地爆天星见 NARUTO 动画 20 周年回顾。<a href="https://naruto-official.com/en/news/01_1333" target="_blank" rel="noopener noreferrer">阅读官方招式回顾 ↗</a></p>
       </div>
     </section>
 
@@ -140,7 +157,7 @@
           <div id="project" class="notes">
             <div>
               <h3>实机基座</h3>
-              <p>两版共用 Small Magic v2.2.1（MIT）的移动与建筑模块，以及 Arena 的庭院、角色、术式和胜负判定。引擎版额外运行原版 three-avbd 刚体与焊接约束、光照和粒子系统。碎石的最终落点可随物理后端变化。</p>
+              <p>正式版从 Small Magic v2.2.1（MIT，提交 5a8fc4b）的主程序改编。启动、标题镜头与逐帧渲染沿用其流程，实际运行上游的风草、天空、HDR 后期和 three-avbd 建筑断裂。训练场布局、忍者骨架、招式与对战规则由 Arena 制作；轻量版共用裁判。</p>
               <a href="https://git.patch.gg/blendi/small-magic.git" target="_blank" rel="noopener noreferrer">Small Magic 作者仓库 ↗</a>
               <a href="play/LICENSE-small-magic.txt">Small Magic MIT 许可</a>
               <a href="play/THIRD_PARTY_NOTICES-three-avbd.md">物理引擎第三方声明</a>
@@ -154,9 +171,9 @@
             </div>
             <div>
               <h3>角色影像</h3>
-              <p>角色名与官方影像归相应权利方。手游片段来自「火影忍者手游情报君」，动画参考来自 NARUTO 官方频道、官网与 Crunchyroll。</p>
+              <p>角色名与官方影像归相应权利方。扉间的手游片段来自「火影忍者手游情报君」。动画资料链接至 NARUTO 官方频道、官网与 Crunchyroll。</p>
               <a href="https://space.bilibili.com/441897078" target="_blank" rel="noopener noreferrer">手游片源账号 ↗</a>
-              <a href="#roster">查看角色影像 ↑</a>
+              <a href="#roster">查看角色资料 ↑</a>
             </div>
           </div>
         </details>
@@ -169,6 +186,6 @@
       <a href="#main">回到顶部 ↑</a>
     </div>
   </footer>
-  <script defer src="showcase.js?v=b2b11880a061"></script>
+  <script defer src="showcase.js?v=30f3cdb8246d"></script>
 </body>
 </html>

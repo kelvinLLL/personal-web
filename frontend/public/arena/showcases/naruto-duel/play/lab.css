@@ -498,15 +498,56 @@ kbd {
 }
 
 /* The arena remains visible behind the match setup. */
-.lab:has(.hud[data-in-lobby]) .shade {
+.lab:has(.hud[data-screen="lobby"]) .shade {
   background:
     linear-gradient(110deg, #09191def 12%, #0a1d2494 55%, #10263156),
     linear-gradient(0deg, #081619ed 0%, transparent 70%);
 }
 
-.hud[data-in-lobby] .fight-only { display: none; }
-.hud[data-in-lobby][data-boot="ready"] .bottom { display: none; }
-.hud[data-boot="ready"]:not([data-in-lobby]) .engine-options { display: none; }
+.lab:has(.hud[data-screen="title"]) .shade {
+  background:
+    linear-gradient(90deg, #081619b3, #08161920 53%, transparent 70%),
+    linear-gradient(0deg, #081619f1, #08161957 30%, transparent 61%),
+    linear-gradient(180deg, #081619cf, transparent 116px);
+}
+
+.hud:not([data-screen="title"]) .title-screen,
+.hud:not([data-screen="lobby"]) :is(.lobby, .lobby-only),
+.hud:not([data-screen="match"]) .fight-only,
+.hud[data-boot="ready"]:not([data-screen="match"]) .bottom,
+.hud[data-boot="ready"][data-screen="match"] .engine-options { display: none; }
+
+.title-screen {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  min-height: 0;
+  padding-bottom: clamp(28px, 10dvh, 122px);
+}
+
+.title-copy {
+  width: min(100%, 580px);
+  padding-inline-start: clamp(0px, 2.8vw, 52px);
+  text-shadow: 0 2px 12px #081619;
+}
+
+.title-edition {
+  margin-bottom: 8px;
+  color: var(--amber);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.title-copy h1 { font-size: clamp(48px, 7.6vw, 100px); }
+.title-lead { margin: 12px 0 20px; color: var(--soft); font-size: clamp(14px, 1.6vw, 19px); }
+
+.telemetry [data-gravity-only][hidden], .kit-status[hidden] { display: none; }
+.kit-status {
+  margin-top: 4px;
+  color: var(--soft);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
 .engine-options {
   display: flex;
   flex-wrap: wrap;
@@ -530,7 +571,7 @@ kbd {
 
 .engine-options a:hover { border-color: #d9e3debb; color: var(--paper); }
 .engine-options a[aria-current="page"] { border-color: #f6c6949c; color: var(--amber); }
-.hud:not([data-boot="ready"]) :is(.lobby, .settings, .fight-only) { display: none; }
+.hud:not([data-boot="ready"]) :is(.lobby, .title-screen, .settings, .fight-only) { display: none; }
 .hud:not([data-boot="ready"]) .bottom {
   display: grid;
   flex: 1;
@@ -542,6 +583,9 @@ kbd {
   padding: 10px 16px;
   pointer-events: auto;
 }
+.hud[data-boot="loading"][data-screen="title"] .title-screen { display: flex; padding-bottom: 1.5rem; }
+.hud[data-boot="loading"] .title-screen :is(.title-lead, #enter-lobby) { visibility: hidden; }
+.hud[data-boot="loading"][data-screen="title"] .bottom { flex: 0; place-items: start; padding: 0 0 1.2rem clamp(0px, 2.8vw, 52px); }
 .hud[data-boot="failed"] .status { color: var(--amber); }
 body:has(.no-script) .hud[data-boot="loading"] .bottom { visibility: hidden; }
 .lobby[hidden] { display: none; }
@@ -694,7 +738,8 @@ body:has(.no-script) .hud[data-boot="loading"] .bottom { visibility: hidden; }
 
 #lobby-feedback { color: #f8f1e4; font-size: 13px; }
 
-#start-match {
+#start-match,
+#enter-lobby {
   min-height: 48px;
   min-width: 156px;
   color: #211e1b;
@@ -702,8 +747,24 @@ body:has(.no-script) .hud[data-boot="loading"] .bottom { visibility: hidden; }
   border-color: #ffd09e;
 }
 
-#start-match:hover:not(:disabled) { background: #ffdeb9; }
-#start-match:active:not(:disabled) { background: #f4a564; }
+:is(#start-match, #enter-lobby):hover:not(:disabled) { background: #ffdeb9; }
+:is(#start-match, #enter-lobby):active:not(:disabled) { background: #f4a564; }
+
+@media (max-width: 700px) {
+  .lab:has(.hud[data-screen="title"]) .shade {
+    background:
+      linear-gradient(0deg, #081619f4, #0816199a 21%, transparent 51%),
+      linear-gradient(180deg, #081619ef, transparent 122px);
+  }
+  .title-copy { padding-inline-start: 0; }
+  .title-copy h1 { font-size: clamp(44px, 10vw, 64px); }
+}
+
+@media (max-height: 545px) {
+  .title-screen { padding-bottom: 18px; }
+  .title-copy h1 { font-size: clamp(38px, 9.5vh, 64px); }
+  .title-lead { margin-block: 8px 12px; }
+}
 
 .special {
   display: grid;
@@ -745,7 +806,11 @@ body:has(.no-script) .hud[data-boot="loading"] .bottom { visibility: hidden; }
     padding-inline: 3px;
     white-space: normal;
   }
-  .skill-action strong { font-size: 13px; letter-spacing: 0; }
+  .skill-action strong {
+    font-size: clamp(11px, 3.2vw, 13px);
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
 }
 
 @media (pointer: coarse) and (orientation: landscape) and (max-height: 460px) {

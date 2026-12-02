@@ -6,24 +6,26 @@
   <link rel="icon" href="data:,">
   <base href="/arena/showcases/naruto-duel/play/">
   <meta name="theme-color" content="#101d23">
-  <meta name="description" content="火影忍者术式对决的非官方试玩。选择长门、千手扉间或川木，在可破坏的采石庭院里交锋。">
-  <title>忍术演武 · 忍术对决</title>
-  <link rel="stylesheet" href="lab.css?v=da5131721fa8">
+  <meta name="description" content="火影忍者术式对决的非官方试玩。选择长门、千手扉间或宇智波斑，在可破坏的采石庭院里交锋。">
+  <title>忍术对决 · Arena</title>
+  <link rel="stylesheet" href="lab.css?v=2d81dc6091bc">
 </head>
 <body>
-  <main class="lab" aria-label="忍术演武">
+  <main class="lab" aria-label="忍术对决">
     <canvas id="viewport" aria-label="可破坏的采石庭院。点击地面瞄准，拖拽查看场地。">
       此试玩需要支持 Canvas 和 WebGL 的浏览器。
     </canvas>
     <video id="peer-video" class="peer-video" autoplay muted playsinline aria-hidden="true"></video>
     <div class="shade" aria-hidden="true"></div>
 
-    <div class="hud" data-in-lobby data-boot="loading">
+    <div class="hud" data-screen="title" data-in-lobby data-boot="loading">
       <header class="top-bar">
         <a class="back" href="../" aria-label="返回忍术对决"><span class="back-arrow" aria-hidden="true"></span><span>返回<span class="back-destination">忍术对决</span></span></a>
         <div class="settings">
+          <button id="return-title" class="lobby-only" type="button">返回标题</button>
           <button id="return-lobby" class="fight-only" type="button">重新选人</button>
           <button id="reset" class="fight-only" type="button" aria-label="重置场地（R 键）" title="重置场地（R）">重置</button>
+          <button id="audio-toggle" type="button" aria-pressed="false" title="切换静音">静音</button>
           <details id="peer-panel" class="peer-panel">
             <summary aria-label="好友联机" aria-controls="peer-form"><span class="peer-word">好友</span>联机<span class="peer-dot" aria-hidden="true"></span></summary>
             <section class="peer-form" id="peer-form" aria-labelledby="peer-title">
@@ -48,17 +50,25 @@
       </header>
 
       <nav class="engine-options" aria-label="选择游戏引擎">
-        <a href="?engine=lite" data-engine="lite">轻量版</a>
-        <a href="?engine=native" data-engine="native">Small Magic 引擎版</a>
+        <a href="?engine=native" data-engine="native" aria-current="page">正式版</a>
+        <a href="?engine=lite" data-engine="lite">轻量试玩</a>
       </nav>
+
+      <section class="title-screen" id="title-screen" aria-labelledby="title-heading">
+        <div class="title-copy">
+          <p id="title-edition" class="title-edition">正式版</p>
+          <h1 id="title-heading">忍术对决</h1>
+          <p class="title-lead">选长门、千手扉间或宇智波斑，在采石庭院交锋。</p>
+          <button id="enter-lobby" type="button">开始选角</button>
+        </div>
+      </section>
 
       <section class="lobby" id="lobby" aria-labelledby="lobby-title">
         <div class="lobby-scroll">
           <div class="lobby-stage">
             <div class="lobby-intro">
               <div>
-                <h1 id="lobby-title">忍术演武</h1>
-                <p>选定忍者，在可破坏的采石庭院交锋。</p>
+                <h1 id="lobby-title">选择忍者</h1>
               </div>
               <div class="lobby-setup">
                 <label for="mode">对战模式</label>
@@ -132,15 +142,16 @@
               <dt>术式</dt>
               <dd id="phase">加载中</dd>
             </div>
-            <div>
+            <div data-gravity-only hidden>
               <dt>岩块</dt>
               <dd id="mass">0</dd>
             </div>
-            <div>
+            <div data-gravity-only hidden>
               <dt>陨坑</dt>
               <dd id="scars">0</dd>
             </div>
           </dl>
+          <p id="kit-status" class="kit-status" hidden></p>
         </div>
       </div>
 
@@ -176,7 +187,7 @@
         </div>
 
         <footer class="footer fight-only">
-          <p class="mode-help local-help">赤席 <kbd>方向键</kbd> 移动 <kbd>/</kbd> 跳跃 <kbd>Enter</kbd> 主术式 <kbd>右 Shift</kbd> 副术式</p>
+          <p class="mode-help local-help"><span id="red-skills">赤席</span> <kbd>方向键</kbd> 移动 <kbd>/</kbd> 跳跃 <kbd>Enter</kbd> 主术式 <kbd>右 Shift</kbd> 副术式</p>
           <div class="credits">
             <a href="https://naruto-official.com/" target="_blank" rel="noopener noreferrer">火影忍者版权</a>
             <span><a href="https://patch.gg/games/blendi/small-magic" target="_blank" rel="noopener noreferrer">Small Magic v2.2.1</a> <a href="LICENSE-small-magic.txt" aria-label="Small Magic MIT 许可" target="_blank" rel="noopener noreferrer">MIT</a></span>
@@ -191,10 +202,19 @@
   <script>
     const hud = document.querySelector('.hud');
     const engineOptions = document.querySelectorAll('.engine-options a');
+    const editionKey = 'arena-naruto-engine';
     const modeFields = { 'fighter-a': 'fighter', 'fighter-b': 'opponent', mode: 'mode' };
+    function preferredEdition(query) {
+      if (query === 'lite' || query === 'native') return query;
+      try {
+        if (sessionStorage.getItem(editionKey) === 'lite') return 'lite';
+      } catch {}
+      return 'native';
+    }
     function updateEngineOptions() {
       const current = new URL(location.href);
-      const selected = current.searchParams.get('engine') === 'native' ? 'native' : 'lite';
+      const selected = preferredEdition(current.searchParams.get('engine'));
+      document.getElementById('title-edition').textContent = selected === 'lite' ? '轻量试玩' : '正式版';
       if (hud.dataset.boot === 'ready') {
         for (const [id, param] of Object.entries(modeFields)) {
           const value = document.getElementById(id).value;
@@ -209,6 +229,9 @@
         else option.removeAttribute('aria-current');
       }
     }
+    try {
+      sessionStorage.setItem(editionKey, preferredEdition(new URLSearchParams(location.search).get('engine')));
+    } catch {}
     updateEngineOptions();
     new MutationObserver(updateEngineOptions).observe(hud, { attributeFilter: ['data-boot'] });
     hud.addEventListener('change', (event) => {
@@ -224,6 +247,6 @@
       hud.dataset.boot = 'failed';
     }, true);
   </script>
-  <script id="game-entry" type="module" src="game.js?v=176249733da0"></script>
+  <script id="game-entry" type="module" src="game.js?v=f96a76e2a447"></script>
 </body>
 </html>

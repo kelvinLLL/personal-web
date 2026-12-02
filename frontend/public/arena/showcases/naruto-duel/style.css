@@ -164,7 +164,7 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 8 / 5;
   border: 1px solid var(--ink-line);
   border-radius: 3px;
   background: var(--ink-deep);
@@ -200,6 +200,40 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
 .section-head { margin-bottom: clamp(18px, 2.6vw, 32px); }
 .section-head h2 { font-size: clamp(32px, 4.4vw, 57px); letter-spacing: -.028em; }
 
+.character-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+}
+
+.character-engine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.character-engine legend { padding: 0; font-weight: 700; }
+.character-engine label {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  cursor: pointer;
+}
+.character-engine label:has(:checked) { border-color: var(--vermilion); color: var(--vermilion); }
+.character-engine input { margin: 0; accent-color: var(--vermilion); }
+
 .character-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -211,7 +245,7 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
 
 .character-nagato { --affinity: #734386; --portrait-tint: #dfd4e1; }
 .character-tobirama { --affinity: #356576; --portrait-tint: #d2dfe0; }
-.character-kawaki { --affinity: #9a4b27; --portrait-tint: #e9d6c6; }
+.character-madara { --affinity: #923e39; --portrait-tint: #e8d4d0; }
 
 .character-link {
   display: grid;
@@ -297,22 +331,12 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
 .reference-section { background: #ece6dc; }
 .reference-section .section { padding-block: clamp(34px, 4.4vw, 58px); }
 .reference-section .section-head h2 { font-size: clamp(29px, 3.6vw, 44px); }
-.fighter-tabs { display: none; }
-.fighter-tabs button {
-  flex: 1;
-  min-height: 44px;
-  padding: 6px 10px;
-  border: 1px solid #c9b8aa;
-  border-radius: 3px;
-  background: var(--surface);
-  text-align: center;
-}
-.fighter-tabs button[aria-pressed=true] {
-  border-color: var(--vermilion);
-  background: var(--vermilion);
-  color: #fff8ef;
-}
-.fighter-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(13px, 2vw, 24px); }
+.reference-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(18px, 3vw, 40px); }
+.character-references { display: grid; align-content: start; gap: 18px; }
+.character-references article { padding-top: 14px; border-top: 1px solid var(--line); }
+.character-references h3 { font-size: 23px; }
+.character-references p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+.character-references a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
 .fighter { overflow: hidden; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
 
 .cover {
@@ -356,15 +380,13 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
   background: transparent;
   text-align: left;
 }
-.film-row:hover, .episode-links a:hover, .anime-reference a:hover { color: var(--vermilion); }
+.film-row:hover, .episode-links a:hover, .character-references a:hover { color: var(--vermilion); }
 .film-row strong { font-size: 14px; }
 .film-row small { flex-shrink: 0; color: var(--muted); font: 12px ui-monospace, monospace; }
 .source-group { margin: 18px 0 5px; color: var(--muted); font-size: 13px; }
 .fighter .episode { margin: 0 0 4px; color: var(--text); font-weight: 650; }
 .episode-links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .episode-links a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
-.anime-reference { margin-top: 16px; color: var(--muted); font-size: 14px; }
-.anime-reference a { color: var(--text); }
 
 .screen { margin-top: 24px; padding: clamp(12px, 2vw, 20px); border-radius: 4px; background: var(--ink); color: var(--on-ink); }
 .screen-bar, .film-meta { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -423,8 +445,7 @@ footer a { padding-block: 10px; }
   .character-link { grid-template: 1fr / minmax(0, .76fr) minmax(0, 1.24fr); }
   .character-portrait { align-self: stretch; aspect-ratio: auto; border-radius: 3px 0 0 3px; }
   .character-info h3 { font-size: 25px; }
-  .fighter-tabs { display: flex; gap: 8px; margin-bottom: 13px; }
-  .fighter-grid { grid-template-columns: 1fr; }
+  .reference-layout { grid-template-columns: 1fr; }
   .film-meta { flex-direction: column; align-items: start; }
 }
 
