@@ -1,4 +1,4 @@
-import{a as k,b as E,c as g,d as S,e as C,f as H,g as N,h as z,i as P,j as T,k as $,l as V}from"./chunk-T4WP2LMT.js";import{a as W,b as O}from"./chunk-JOKPYDWW.js";import{J as I,ba as B,ga as L}from"./chunk-JJA2IUKO.js";import{a as o}from"./chunk-S2S6ZNJB.js";var M=(h=g)=>`
+import{a as k,b as E,c as g,d as S,e as C,f as H,g as N,h as z,i as P,j as T,k as $,l as V}from"./chunk-K5LJBVVY.js";import{a as W,b as O}from"./chunk-NMU7BKT5.js";import{J as I,ba as B,ga as L}from"./chunk-WA75UAH3.js";import{a as o}from"./chunk-B6A5CW7P.js";var M=(h=g)=>`
 struct Point { x: vec4f, normal: vec4f, anchorA: vec4f, anchorB: vec4f, flags: vec4u, ellipsoidA: vec4f, ellipsoidB: vec4f }
 struct Result { identity: vec4u, stats: vec4u, points: array<Point,${h}> }
 @group(0) @binding(0) var<storage,read> source: array<Result>;
