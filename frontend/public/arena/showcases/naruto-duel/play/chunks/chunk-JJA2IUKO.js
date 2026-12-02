@@ -1,4 +1,4 @@
-import{a as v}from"./chunk-XC2ZW2CN.js";var q=`
+import{a as v}from"./chunk-S2S6ZNJB.js";var q=`
 const T_NONE = 0;
 
 const MAX_COLORS = 64u;

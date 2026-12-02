@@ -201,7 +201,7 @@ if (footage && playFootage) {
 
 const editionKey = 'arena-naruto-engine';
 const editions = Array.from(document.querySelectorAll('input[name="character-engine"]'));
-const characterLinks = document.querySelectorAll('.character-link');
+const playLinks = document.querySelectorAll('.character-link, .field-match');
 
 function preferredEdition() {
   const query = new URLSearchParams(location.search).get('engine');
@@ -212,9 +212,9 @@ function preferredEdition() {
   return 'native';
 }
 
-function updateCharacterLinks(edition) {
+function updatePlayLinks(edition) {
   for (const radio of editions) radio.checked = radio.value === edition;
-  for (const link of characterLinks) {
+  for (const link of playLinks) {
     const target = new URL(link.href);
     target.searchParams.set('engine', edition);
     link.href = target.href;
@@ -230,8 +230,8 @@ for (const radio of editions) {
     try {
       sessionStorage.setItem(editionKey, radio.value);
     } catch {}
-    updateCharacterLinks(radio.value);
+    updatePlayLinks(radio.value);
   });
 }
-updateCharacterLinks(preferredEdition());
-window.addEventListener('pageshow', () => updateCharacterLinks(preferredEdition()));
+updatePlayLinks(preferredEdition());
+window.addEventListener('pageshow', () => updatePlayLinks(preferredEdition()));

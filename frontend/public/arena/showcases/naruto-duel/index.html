@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/arena/showcases/naruto-duel/">
   <meta name="theme-color" content="#201b19">
-  <meta name="description" content="火影忍者对战的非官方 3D 试玩。选长门、千手扉间或宇智波斑，在可破坏的战场上使用各自的忍术，挑战好友或 Bot。">
+  <meta name="description" content="火影忍者对战的非官方 3D 试玩。选长门、千手扉间、宇智波斑或千手柱间，在可破坏的战场上使用各自的忍术，挑战好友或 Bot。">
   <title>火影忍者对战 · Arena 展示</title>
-  <link rel="stylesheet" href="style.css?v=b0266cd2af5e">
-  <link rel="preload" as="image" href="images/native-cover.webp?v=027664c13453">
+  <link rel="stylesheet" href="style.css?v=4380d1c3ea95">
+  <link rel="preload" as="image" href="images/native-cover.webp?v=af67f8087b8e">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -18,6 +18,7 @@
       <nav aria-label="页内导航">
         <a href="#demo">实机</a>
         <a href="#characters">选角</a>
+        <a href="#field-guide">实战</a>
         <a href="#roster">资料</a>
       </nav>
     </div>
@@ -27,7 +28,7 @@
       <div class="wrap hero-layout">
         <div class="intro">
           <h1 id="title">火影忍者<span>对战</span></h1>
-          <p class="lead">长门、千手扉间与宇智波斑，在可破坏的 3D 战场上交手。</p>
+          <p class="lead">四位忍者用各自的术式，在可破坏的 3D 战场上交手。</p>
           <div class="engine-actions">
             <a class="primary" href="play/?engine=native">进入正式版 <i class="arrow" aria-hidden="true"></i></a>
             <a class="lite-link" href="play/?engine=lite">轻量试玩 <span aria-hidden="true">↗</span></a>
@@ -37,14 +38,14 @@
         </div>
         <figure class="real-footage" id="demo">
           <div class="footage-frame">
-            <video controls muted playsinline preload="none" poster="images/native-cover.webp?v=027664c13453"
-                   width="1120" height="700" aria-label="正式版实机剪辑，包括三位忍者的主副术">
-              <source src="play/native.mp4?v=dd426f14f00b" type="video/mp4">
+            <video controls muted playsinline preload="none" poster="images/native-cover.webp?v=af67f8087b8e"
+                   width="1120" height="700" aria-label="正式版实机剪辑：树界降诞、草地着火、水断波与落星">
+              <source src="play/native.mp4?v=d7c47ff5c2dd" type="video/mp4">
               <p>当前浏览器无法播放这段录像。<a href="play/?engine=native">直接进入正式版</a>。</p>
             </video>
             <button id="watch-footage" class="watch-button" type="button" aria-label="播放实机录像" hidden></button>
           </div>
-          <figcaption>正式版实录 · 三位忍者与六种术式 · 约 13 秒</figcaption>
+          <figcaption>正式版实录 · 树林、火场与陨坑 · 约 16 秒</figcaption>
         </figure>
       </div>
     </section>
@@ -85,7 +86,7 @@
                 <p class="character-role">远攻游走 <span>生命 96</span></p>
                 <dl class="character-skills">
                   <div><dt>主术</dt><dd>水遁·水断波</dd></div>
-                  <div><dt>副术</dt><dd>飞雷神</dd></div>
+                  <div><dt>副术</dt><dd>飞雷神·刻印</dd></div>
                 </dl>
               </div>
             </a>
@@ -99,8 +100,23 @@
                 <h3>宇智波斑 <i class="arrow" aria-hidden="true"></i></h3>
                 <p class="character-role">火遁压制 <span>生命 108</span></p>
                 <dl class="character-skills">
-                  <div><dt>主术</dt><dd>豪火灭却</dd></div>
+                  <div><dt>主术</dt><dd>火遁·豪火灭却</dd></div>
                   <div><dt>副术</dt><dd>须佐能乎·肋骨</dd></div>
+                </dl>
+              </div>
+            </a>
+          </li>
+          <li class="character-hashirama">
+            <a class="character-link" href="play/?engine=native&amp;fighter=hashirama">
+              <div class="character-portrait">
+                <img src="images/hashirama.png?v=b577fc40bb99" width="540" height="580" alt="" loading="lazy" decoding="async">
+              </div>
+              <div class="character-info">
+                <h3>千手柱间 <i class="arrow" aria-hidden="true"></i></h3>
+                <p class="character-role">木遁控场 <span>生命 114</span></p>
+                <dl class="character-skills">
+                  <div><dt>主术</dt><dd>木遁·树界降诞</dd></div>
+                  <div><dt>副术</dt><dd>木龙之术</dd></div>
                 </dl>
               </div>
             </a>
@@ -113,6 +129,38 @@
           <li><kbd>E</kbd> 副忍术</li>
           <li><kbd>R</kbd> 重置场地</li>
         </ul>
+      </div>
+    </section>
+
+    <section id="field-guide" class="paper field-guide" aria-labelledby="field-guide-title">
+      <div class="wrap section">
+        <div class="section-head">
+          <h2 id="field-guide-title">实战指南</h2>
+          <p class="field-note">以下试法使用 Arena 对战规则。试柱间对斑时，青席按 Q 起树，赤席按 Enter 放火，按 R 复位。</p>
+        </div>
+        <ul class="field-cases" role="list">
+          <li>
+            <h3>长门</h3>
+            <p>瞄准草地上的碎岩，按住 Q 聚岩，松手让岩体砸出陨坑。对手看见岩块升起时，可以先走出落点。</p>
+          </li>
+          <li>
+            <h3>千手扉间</h3>
+            <p>让对手依次站到木柱和石柱后，各发一次水断波。水刃切断木材，遇石柱截停。对手可以留在石掩体后换位。</p>
+          </li>
+          <li>
+            <h3>宇智波斑</h3>
+            <p>对木柱施放豪火灭却，观察木柱挡住火幕、着火再断裂。对手趁木柱仍在时转向石掩体，或提前横撤出扇面。</p>
+          </li>
+          <li>
+            <h3>千手柱间</h3>
+            <p>对窄口放树界降诞，让树干改变通路，再向直线上的对手发木龙。对手可以绕过生长区，借石柱挡住木龙。</p>
+          </li>
+        </ul>
+        <div class="field-actions">
+          <a class="primary field-match" href="play/?engine=native&amp;mode=local&amp;fighter=hashirama&amp;opponent=madara">试柱间对斑</a>
+          <a class="field-match" href="play/?engine=native&amp;mode=bots&amp;fighter=hashirama&amp;opponent=madara">看 Bot 观战</a>
+        </div>
+        <p class="field-links"><a href="#roster">角色原作资料</a><a href="#project">技术来源</a></p>
       </div>
     </section>
 
@@ -133,6 +181,13 @@
               <h3>宇智波斑</h3>
               <p>《疾风传》第 542 集〈宇智波斑〉。</p>
               <a href="https://naruto-official.com/en/anime/naruto2/list/01_766" target="_blank" rel="noopener noreferrer">NARUTO 官方集目 ↗</a>
+            </article>
+            <article>
+              <h3>千手柱间</h3>
+              <p>初代火影的人物回顾与木遁术名。</p>
+              <a href="https://naruto-official.com/en/news/01_1627" target="_blank" rel="noopener noreferrer">NARUTO 官方人物回顾 ↗</a>
+              <a href="https://www.tv-tokyo.co.jp/anime/naruto2002/goods/card_08.html" target="_blank" rel="noopener noreferrer">东京电视台术卡 · 树界降诞 ↗</a>
+              <a href="https://www.xbox.com/en-IE/games/store/ntbss-master-character-training-pack-hashirama-senju/BV4FTTDCJ57X" target="_blank" rel="noopener noreferrer">Bandai Namco 授权资料 · 木龙之术 ↗</a>
             </article>
           </aside>
         </div>
@@ -186,6 +241,6 @@
       <a href="#main">回到顶部 ↑</a>
     </div>
   </footer>
-  <script defer src="showcase.js?v=30f3cdb8246d"></script>
+  <script defer src="showcase.js?v=0420fe84ee48"></script>
 </body>
 </html>
