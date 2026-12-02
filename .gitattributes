@@ -1,0 +1,3 @@
+frontend/public/arena/showcases/naruto-duel/play/chunks/*.js -whitespace
+frontend/public/arena/showcases/naruto-duel/play/LICENSE-three-avbd.txt -text whitespace=cr-at-eol
+frontend/public/arena/showcases/naruto-duel/play/THIRD_PARTY_NOTICES-three-avbd.md -text whitespace=cr-at-eol

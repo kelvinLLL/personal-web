@@ -148,6 +148,10 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
   font-size: clamp(16px, 1.55vw, 21px);
 }
 
+.engine-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; }
+.lite-link { padding-block: 10px; font-weight: 650; }
+.lite-link span { margin-left: 4px; }
+.edition-note { color: var(--on-ink-muted); max-width: 32em; font-size: 14px; line-height: 1.65; margin: 16px 0 0; }
 .hero-modes {
   margin-top: 16px;
   color: var(--on-ink-muted);
@@ -160,7 +164,7 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 959 / 586;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--ink-line);
   border-radius: 3px;
   background: var(--ink-deep);

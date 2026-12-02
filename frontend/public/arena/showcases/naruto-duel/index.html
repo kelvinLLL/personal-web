@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#201b19">
   <meta name="description" content="火影忍者对战的非官方 3D 试玩。选长门、千手扉间或川木，在可破坏的战场上使用各自的忍术，挑战好友或 Bot。">
   <title>火影忍者对战 · Arena 展示</title>
-  <link rel="stylesheet" href="style.css?v=79f3a1e46b91">
-  <link rel="preload" as="image" href="images/battle.webp?v=c592f77615a2">
+  <link rel="stylesheet" href="style.css?v=963e3589ba15">
+  <link rel="preload" as="image" href="images/native-cover.webp?v=1b2119cd9e62">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -28,20 +28,23 @@
         <div class="intro">
           <h1 id="title">火影忍者<span>对战</span></h1>
           <p class="lead">长门、千手扉间与川木，在可破坏的 3D 战场上交手。</p>
-          <a class="primary" href="play/">选角并开战 <i class="arrow" aria-hidden="true"></i></a>
+          <div class="engine-actions">
+            <a class="primary" href="play/?engine=native">进入引擎版 <i class="arrow" aria-hidden="true"></i></a>
+            <a class="lite-link" href="play/?engine=lite">轻量试玩 <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="edition-note">引擎版使用 WebGPU 演算建筑断裂和碎石碰撞。轻量版适合快速试招，两版共用对战规则。</p>
           <p class="hero-modes">单人沙盒 · 人对 Bot · 同键盘双人 · 好友联机 · Bot 对 Bot</p>
         </div>
         <figure class="real-footage" id="demo">
           <div class="footage-frame">
-            <video controls muted playsinline preload="none" poster="images/battle.webp?v=c592f77615a2"
-                   width="959" height="586" aria-label="Arena 火影忍者对战实机录像">
-              <source src="play/battle.mp4?v=d974cddf070d" type="video/mp4">
-            <source src="play/demo.webm?v=c5a93779d0d5" type="video/webm">
+            <video controls muted playsinline preload="none" poster="images/native-cover.webp?v=1b2119cd9e62"
+                   width="1280" height="720" aria-label="引擎版实录，长门施放地爆天星">
+              <source src="play/native.mp4?v=89126682418b" type="video/mp4">
               <p>当前浏览器无法播放这段录像。<a href="play/">直接进入试玩</a>。</p>
             </video>
             <button id="watch-footage" class="watch-button" type="button" aria-label="播放实机录像" hidden></button>
           </div>
-          <figcaption>实机录像 · 12 秒</figcaption>
+          <figcaption>引擎版实录 · 地爆天星　<a href="play/battle.mp4?v=d974cddf070d">查看轻量版录像 ↗</a></figcaption>
         </figure>
       </div>
     </section>
@@ -137,9 +140,10 @@
           <div id="project" class="notes">
             <div>
               <h3>实机基座</h3>
-              <p>Three.js 实机以 Small Magic v2.2.1（MIT）的移动、噪声与建筑辅助模块为基座，并改写了局部挖坑算法。场地、角色几何形象与术式效果由本项目实现。</p>
+              <p>两版共用 Small Magic v2.2.1（MIT）的移动与建筑模块，以及 Arena 的庭院、角色、术式和胜负判定。引擎版额外运行原版 three-avbd 刚体与焊接约束、光照和粒子系统。碎石的最终落点可随物理后端变化。</p>
               <a href="https://git.patch.gg/blendi/small-magic.git" target="_blank" rel="noopener noreferrer">Small Magic 作者仓库 ↗</a>
               <a href="play/LICENSE-small-magic.txt">Small Magic MIT 许可</a>
+              <a href="play/THIRD_PARTY_NOTICES-three-avbd.md">物理引擎第三方声明</a>
             </div>
             <div>
               <h3>Gather 与展示参考</h3>
