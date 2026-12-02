@@ -6,32 +6,24 @@
   <link rel="icon" href="data:,">
   <base href="/arena/showcases/naruto-duel/play/">
   <meta name="theme-color" content="#101d23">
-  <meta name="description" content="火影忍者术式对决的非官方试玩。在可破坏的采石庭院里瞄准、聚岩，释放地爆天星。">
-  <title>地爆天星 · 忍术对决</title>
-  <link rel="stylesheet" href="lab.css?v=8f2071e303f7">
+  <meta name="description" content="火影忍者术式对决的非官方试玩。选择长门、千手扉间或川木，在可破坏的采石庭院里交锋。">
+  <title>忍术演武 · 忍术对决</title>
+  <link rel="stylesheet" href="lab.css?v=4681b01e4621">
 </head>
 <body>
-  <main class="lab" aria-labelledby="lab-title">
+  <main class="lab" aria-label="忍术演武">
     <canvas id="viewport" aria-label="可破坏的采石庭院。点击地面瞄准，拖拽查看场地。">
       此试玩需要支持 Canvas 和 WebGL 的浏览器。
     </canvas>
     <video id="peer-video" class="peer-video" autoplay muted playsinline aria-hidden="true"></video>
     <div class="shade" aria-hidden="true"></div>
 
-    <div class="hud">
+    <div class="hud" data-in-lobby>
       <header class="top-bar">
         <a class="back" href="../" aria-label="返回忍术对决"><span class="back-arrow" aria-hidden="true"></span><span>返回<span class="back-destination">忍术对决</span></span></a>
         <div class="settings">
-          <label class="mode-field">
-            <span>模式</span>
-            <select id="mode" aria-label="模式">
-              <option value="sandbox">沙盒练习</option>
-              <option value="rival">人对脚本</option>
-              <option value="local">本地双人</option>
-              <option value="bots">脚本互打</option>
-            </select>
-          </label>
-          <button id="reset" type="button" aria-label="重置场地（R 键）" title="重置场地（R）">重置</button>
+          <button id="return-lobby" class="fight-only" type="button">重新选人</button>
+          <button id="reset" class="fight-only" type="button" aria-label="重置场地（R 键）" title="重置场地（R）">重置</button>
           <details id="peer-panel" class="peer-panel">
             <summary aria-label="好友联机" aria-controls="peer-form"><span class="peer-word">好友</span>联机<span class="peer-dot" aria-hidden="true"></span></summary>
             <section class="peer-form" id="peer-form" aria-labelledby="peer-title">
@@ -55,9 +47,77 @@
         </div>
       </header>
 
-      <div class="overview">
+      <section class="lobby" id="lobby" aria-labelledby="lobby-title">
+        <div class="lobby-scroll">
+          <div class="lobby-stage">
+            <div class="lobby-intro">
+              <div>
+                <h1 id="lobby-title">忍术演武</h1>
+                <p>选定忍者，在可破坏的采石庭院交锋。</p>
+              </div>
+              <div class="lobby-setup">
+                <label for="mode">对战模式</label>
+                <select id="mode">
+                  <option value="rival" selected>人对脚本</option>
+                  <option value="sandbox">单人沙盒</option>
+                  <option value="local">同键盘双人</option>
+                  <option value="bots">脚本观战</option>
+                  <option value="online">好友联机</option>
+                </select>
+                <p id="lobby-mode-copy">你操控青席，预设脚本操控赤席。</p>
+              </div>
+            </div>
+            <div class="fighter-grid">
+              <section class="fighter-choice" id="lobby-fighter-a" aria-labelledby="fighter-label-a">
+                <header class="fighter-head">
+                  <label id="fighter-label-a" for="fighter-a">青席</label>
+                  <span class="fighter-owner" data-owner>你</span>
+                </header>
+                <select id="fighter-a"></select>
+                <div class="fighter-details" data-fighter-details></div>
+              </section>
+              <section class="fighter-choice" id="lobby-fighter-b" aria-labelledby="fighter-label-b">
+                <header class="fighter-head">
+                  <label id="fighter-label-b" for="fighter-b">赤席</label>
+                  <span class="fighter-owner" data-owner>脚本</span>
+                </header>
+                <select id="fighter-b"></select>
+                <div class="fighter-details" data-fighter-details></div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <div class="lobby-foot">
+          <p id="lobby-feedback" role="status"></p>
+          <button id="start-match" type="button" disabled>进入战场</button>
+        </div>
+      </section>
+      <template id="fighter-detail-template">
+        <dl class="fighter-stats">
+          <div><dt>血量</dt><dd data-stat="maxHp"></dd></div>
+          <div><dt>移速</dt><dd data-stat="speed"></dd></div>
+          <div><dt>闪步距离</dt><dd data-stat="dashDistance"></dd></div>
+          <div><dt>闪步冷却</dt><dd data-stat="dashCooldown"></dd></div>
+        </dl>
+        <div class="fighter-skills">
+          <div class="fighter-skill" data-skill="primary">
+            <span>主术式</span>
+            <strong data-skill-name></strong>
+            <small data-skill-cooldown></small>
+            <p data-skill-description></p>
+          </div>
+          <div class="fighter-skill" data-skill="secondary">
+            <span>副术式</span>
+            <strong data-skill-name></strong>
+            <small data-skill-cooldown></small>
+            <p data-skill-description></p>
+          </div>
+        </div>
+      </template>
+
+      <div class="overview fight-only">
         <div class="title-group">
-          <h1 id="lab-title">地爆天星</h1>
+          <h1 id="lab-title">忍术演武</h1>
           <p>火影忍者 · 非官方术式实验</p>
         </div>
         <div class="readout">
@@ -79,13 +139,13 @@
         </div>
       </div>
 
-      <div class="bottom">
-        <p id="status" class="status" role="status">点击地面瞄准，按住聚岩，松手落星。</p>
+      <div class="bottom fight-only">
+        <p id="status" class="status" role="status">点击地面选择落点。</p>
 
         <div class="controls">
           <div class="instructions">
             <p class="camera-help"><span>点击</span> 瞄准 <span>拖拽</span> 转视角 <span>滚轮</span> 缩放</p>
-            <p class="keyboard-help"><kbd>W A S D</kbd> 移动 <kbd>空格</kbd> 跳跃 <kbd>Shift</kbd> 闪步 <kbd>Q</kbd> 蓄力</p>
+            <p class="keyboard-help"><kbd>W A S D</kbd> 移动 <kbd>空格</kbd> 跳跃 <kbd>左 Shift</kbd> 闪步 <kbd>Q</kbd> 主术式 <kbd>E</kbd> 副术式</p>
             <p class="touch-help">点地面瞄准 · 拖动转视角</p>
           </div>
 
@@ -98,16 +158,20 @@
 
           <div class="actions" role="group" aria-label="动作">
             <button id="jump" type="button" aria-label="跳跃（空格键）">跳跃</button>
-            <button id="dash" type="button" aria-label="闪步（Shift 键）">闪步</button>
-            <button id="cast" class="cast" type="button" aria-label="按住聚岩，松手落星（Q 键）">
-              <strong>地爆天星</strong>
-              <span>按住聚岩 · 松手落星</span>
+            <button id="dash" type="button" aria-label="闪步（左 Shift 键）">闪步</button>
+            <button id="cast" class="cast skill-action" type="button">
+              <strong id="cast-name">主术式</strong>
+              <span>Q · 主术式</span>
+            </button>
+            <button id="special" class="special skill-action" type="button">
+              <strong id="special-name">副术式</strong>
+              <span>E · 副术式</span>
             </button>
           </div>
         </div>
 
         <footer class="footer">
-          <p class="mode-help local-help">二号玩家 <kbd>方向键</kbd> 移动 <kbd>Enter</kbd> 蓄力 <kbd>/</kbd> 跳跃</p>
+          <p class="mode-help local-help">赤席 <kbd>方向键</kbd> 移动 <kbd>/</kbd> 跳跃 <kbd>Enter</kbd> 主术式 <kbd>右 Shift</kbd> 副术式</p>
           <p class="mode-help script-help">对手由本机预设脚本操控。</p>
           <p class="mode-help bots-help">双方由本机预设脚本操控。</p>
           <div class="credits">
@@ -121,6 +185,6 @@
 
     <noscript><p class="no-script">启用 JavaScript 后即可试玩。</p></noscript>
   </main>
-  <script type="module" src="game.js?v=ca4eaddacc3e"></script>
+  <script type="module" src="game.js?v=1cb198848376"></script>
 </body>
 </html>

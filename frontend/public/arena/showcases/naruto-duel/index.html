@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <base href="/arena/showcases/naruto-duel/">
   <meta name="theme-color" content="#101d23">
-  <meta name="description" content="火影忍者术式的非官方试玩。在可破坏的 3D 场地里移动、瞄准，用地爆天星拔起岩块并砸出陨坑。">
-  <title>忍术对决 · Arena 展示</title>
-  <link rel="stylesheet" href="style.css?v=c66b0c30a033">
+  <meta name="description" content="火影忍者对战的非官方 3D 试玩。选长门、千手扉间或川木，在可破坏的战场上使用各自的忍术，挑战好友或 Bot。">
+  <title>火影忍者对战 · Arena 展示</title>
+  <link rel="stylesheet" href="style.css?v=4698a391b759">
 </head>
 <body>
   <a class="skip" href="#main">跳至正文</a>
@@ -15,9 +15,9 @@
     <div class="wrap bar">
       <a class="brand" href="../"><b aria-hidden="true">◈</b> ARENA <span>／ 项目展示</span></a>
       <nav aria-label="页内导航">
+        <a href="#characters">角色</a>
         <a href="#demo">实机</a>
-        <a href="#duel">时序小样</a>
-        <a href="#roster">角色影像</a>
+        <a href="#roster">影像</a>
         <a href="#project">来源</a>
       </nav>
     </div>
@@ -26,91 +26,72 @@
     <section class="hero" aria-labelledby="title">
       <div class="wrap hero-layout">
         <div class="intro">
-          <h1 id="title">忍术对决</h1>
-          <p class="lead">在采石庭院自由走位。瞄准地面，按住聚岩，松手让岩球落下，在地上砸出一座陨坑。</p>
+          <h1 id="title">火影忍者对战</h1>
+          <p class="lead">选长门、千手扉间或川木，用各自的忍术在可破坏的 3D 战场上交手。</p>
           <div class="links">
-            <a class="primary" href="play/">试玩地爆天星 <span aria-hidden="true">↗</span></a>
-            <a class="quiet" href="#duel">试单发攻防</a>
+            <a class="primary" href="play/">选角并开战 <span aria-hidden="true">↗</span></a>
           </div>
-          <p class="hero-modes">沙盒练习 · 好友联机 · 人对脚本 · 脚本互打</p>
+          <p class="hero-modes">单人沙盒 · 人对 Bot · 同键盘双人 · 好友联机 · Bot 对 Bot</p>
         </div>
         <figure class="real-footage" id="demo">
-          <video controls muted playsinline preload="none" poster="play/poster.webp"
-                 width="1280" height="720" aria-label="Arena 地爆天星实机录像">
-            <source src="play/demo.webm?v=90bc7a823dbe" type="video/webm">
+          <video controls muted playsinline preload="none" poster="play/poster.webp?v=559a6d032faf"
+                 width="1280" height="720" aria-label="Arena 火影忍者对战实机录像">
+            <source src="play/demo.webm?v=c5a93779d0d5" type="video/webm">
             <p>当前浏览器无法播放这段录像。<a href="play/">直接进入试玩</a>。</p>
           </video>
           <figcaption>
-            <span>本项目实机录像</span>
-            <span>移动、聚岩、落星与陨坑</span>
+            <span>实机录像</span>
           </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="paper" aria-labelledby="controls-title">
+    <section class="paper" id="characters" aria-labelledby="characters-title">
+      <div class="wrap section character-section">
+        <div class="section-head">
+          <h2 id="characters-title">选择忍者</h2>
+          <p>每位角色都有两门忍术。选好角色后，在实机里选择对局模式。</p>
+        </div>
+        <ul class="character-list">
+          <li class="character-nagato">
+            <a class="character-link" href="play/?fighter=nagato">
+              <strong>长门</strong>
+              <span class="character-affinity">引力 · 控场</span>
+              <span class="character-skill"><small>主术</small> 地爆天星</span>
+              <span class="character-skill"><small>副术</small> 神罗天征</span>
+            </a>
+          </li>
+          <li class="character-tobirama">
+            <a class="character-link" href="play/?fighter=tobirama">
+              <strong>千手扉间</strong>
+              <span class="character-affinity">水遁 · 位移</span>
+              <span class="character-skill"><small>主术</small> 水遁·水断波</span>
+              <span class="character-skill"><small>副术</small> 飞雷神</span>
+            </a>
+          </li>
+          <li class="character-kawaki">
+            <a class="character-link" href="play/?fighter=kawaki">
+              <strong>川木</strong>
+              <span class="character-affinity">楔 · 攻防</span>
+              <span class="character-skill"><small>主术</small> 楔·穿刺</span>
+              <span class="character-skill"><small>副术</small> 楔·吸收</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="paper controls-section" aria-labelledby="controls-title">
       <div class="wrap control-strip">
         <h2 id="controls-title">快速上手</h2>
         <ul>
           <li><kbd>W A S D</kbd> 移动</li>
           <li><strong>点击地面</strong> 瞄准</li>
-          <li><kbd>Q</kbd> 按住聚岩，松手落星</li>
-          <li><kbd>R</kbd> 重置场地</li><li><strong>好友联机</strong> 交换邀请链接和应答码</li>
+          <li><kbd>Q</kbd> 主忍术</li>
+          <li><kbd>E</kbd> 副忍术</li>
+          <li><kbd>R</kbd> 重置场地</li>
+          <li><strong>好友联机</strong> 交换邀请链接和应答码</li>
         </ul>
-      </div>
-    </section>
-
-    <section class="night" id="duel">
-      <div class="wrap section">
-        <div class="section-head">
-          <h2>单发攻防时序小样</h2>
-          <p>扉间进攻，川木接招。预选指令后，页面结算一发来弹。改变释放或防守时机，可以看到格挡、反弹、命中和闪步怎样发生。</p>
-        </div>
-        <div class="arena">
-          <div class="arena-top">
-            <strong>千手扉间 <small>攻</small></strong>
-            <span>预选指令 · 单发结算</span>
-            <strong><small>守</small> 川木</strong>
-          </div>
-          <div class="scene">
-            <canvas id="duel-canvas" aria-label="单发攻防时序的原创示意场景"></canvas>
-            <output id="callout" aria-live="off">准备就绪</output>
-          </div>
-          <div class="timeline" aria-hidden="true"><span id="progress"></span></div>
-          <div class="result" id="result" role="status">请选择控制方式，开始一次交锋。</div>
-        </div>
-        <div class="console">
-          <div>
-            <h3>控制方式</h3>
-            <div class="group" id="modes" role="group" aria-label="控制方式">
-              <button type="button" data-mode="hh" aria-pressed="false">双人预选</button>
-              <button type="button" data-mode="ha" aria-pressed="true">人对脚本</button>
-              <button type="button" data-mode="aa" aria-pressed="false">脚本互打</button>
-            </div>
-            <p id="mode-hint"></p>
-          </div>
-          <div>
-            <h3>本次指令</h3>
-            <div id="commands">
-              <label>
-                <span id="attack-label">进攻</span>
-                <select id="attack">
-                  <option value="fast">快发试探</option>
-                  <option value="charge">延迟蓄力</option>
-                </select>
-              </label>
-              <label>
-                <span id="defend-label">防守脚本</span>
-                <select id="defend">
-                  <option value="early">见抬手就举盾</option>
-                  <option value="parry">见来弹再举盾</option>
-                  <option value="dash">见来弹后闪步</option>
-                </select>
-              </label>
-            </div>
-            <button class="primary" type="button" id="play">开始交锋 <span aria-hidden="true">→</span></button>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -118,7 +99,7 @@
       <div class="wrap section">
         <div class="section-head">
           <h2>角色影像</h2>
-          <p>千手扉间与川木各有两段官方手游片段和一段动画参考，附正片与官方集目入口。</p>
+          <p>千手扉间与川木各有两段官方手游片段和一段动画参考。</p>
         </div>
         <div id="fighters" class="fighter-grid"></div>
         <div id="screen" class="screen" hidden>
@@ -132,6 +113,7 @@
             <a id="external" target="_blank" rel="noopener noreferrer">在哔哩哔哩观看 ↗</a>
           </div>
         </div>
+        <p class="anime-reference">长门的地爆天星见 NARUTO 动画 20 周年回顾。<a href="https://naruto-official.com/en/news/01_1333" target="_blank" rel="noopener noreferrer">阅读官方招式回顾 ↗</a></p>
       </div>
     </section>
 
@@ -143,7 +125,7 @@
         <div class="notes">
           <div>
             <h3>本项目可玩实机</h3>
-            <p>Three.js 场地沿用 Small Magic v2.2.1（MIT）的移动、噪声与建筑辅助模块，并改写了局部挖坑算法。采石庭院和聚岩落星由本项目实现。</p>
+            <p>Three.js 实机以 Small Magic v2.2.1（MIT）的移动、噪声与建筑辅助模块为基座，并改写了局部挖坑算法。场地、角色几何形象与术式效果由本项目实现。</p>
             <a href="https://git.patch.gg/blendi/small-magic.git" target="_blank" rel="noopener noreferrer">Small Magic 作者仓库 ↗</a>
             <a href="play/LICENSE-small-magic.txt">Small Magic MIT 许可</a>
           </div>
@@ -170,7 +152,6 @@
       <a href="#main">回到顶部 ↑</a>
     </div>
   </footer>
-  <script defer src="scene.js"></script>
-  <script defer src="showcase.js?v=c3d7e3adf743"></script>
+  <script defer src="showcase.js?v=607d9b5b7247"></script>
 </body>
 </html>
