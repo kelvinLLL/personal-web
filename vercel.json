@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/ee/skill_flow/demo",
+      "destination": "/ee/skill_flow/demo/index.html"
+    },
+    {
       "source": "/arena/showcases/naruto-duel/play",
       "destination": "/arena/showcases/naruto-duel/play/index.html"
     },
