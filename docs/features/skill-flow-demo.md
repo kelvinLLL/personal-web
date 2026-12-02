@@ -15,11 +15,11 @@ Let readers explore the published IPRAN troubleshooting workflows.
 The public route serves the self-contained Skill Flow viewer snapshot.
 
 ## File Structure
-- `frontend/public/ee/skill_flow/demo/index.html` holds the viewer and its embedded workflow data.
-- `vercel.json` maps the public route to this file before the main application fallback.
+- The Cloudflare Pages project `ee-skill-flow` holds the exported `index.html` and its embedded workflow data.
+- `vercel.json` maps the public path to the Pages production URL before the main application fallback.
 
 ## Current Design
-Refresh the snapshot by replacing the HTML with a new viewer export. Verify that the public route returns the exported HTML and that the family selector works after a reload.
+The reader stays on the personal site URL. Publish future self-contained viewer snapshots to the main branch of the Pages project. Check the public path and the Pages origin after each release.
 
 ## Change Notes
-- 2026-12-02 · Added the standalone demo route.
+- 2026-12-02 · Mounted the Cloudflare Pages demo at the public route.

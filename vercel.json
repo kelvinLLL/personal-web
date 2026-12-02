@@ -4,7 +4,7 @@
   "rewrites": [
     {
       "source": "/ee/skill_flow/demo",
-      "destination": "/ee/skill_flow/demo/index.html"
+      "destination": "https://ee-skill-flow.pages.dev/"
     },
     {
       "source": "/arena/showcases/naruto-duel/play",
