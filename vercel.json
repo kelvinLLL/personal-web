@@ -3,6 +3,10 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
+      "source": "/arena/showcases/naruto-duel/play",
+      "destination": "/arena/showcases/naruto-duel/play/index.html"
+    },
+    {
       "source": "/arena/showcases",
       "destination": "/arena/showcases/index.html"
     },
