@@ -125,6 +125,30 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
 .skip { position: absolute; left: -100vw; }
 .skip:focus { z-index: 5; top: 9px; left: 12px; padding: 8px 12px; background: var(--surface); color: var(--text); }
 
+.version-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding-top: 16px;
+}
+.version-nav { gap: 4px 14px; }
+.version-nav a { gap: 8px; border-bottom: 2px solid transparent; }
+.version-nav a span { color: var(--on-ink-muted); font-size: 12px; }
+.version-nav a[aria-current="page"] { color: #fff8ef; border-bottom-color: #e07160; }
+#copy-version {
+  min-height: 44px;
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--ink-line);
+  border-radius: 3px;
+  padding-inline: 12px;
+  font-size: 13px;
+}
+#copy-version:hover { border-color: var(--on-ink-muted); }
+#version-feedback { color: var(--on-ink-muted); font-size: 13px; }
+#version-feedback:empty { display: none; }
+
 .hero-layout {
   display: grid;
   grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr);
@@ -142,7 +166,7 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
 .hero h1 span { display: block; }
 
 .lead {
-  max-width: 19em;
+  max-width: 24em;
   margin: 19px 0 22px;
   color: var(--on-ink-muted);
   font-size: clamp(16px, 1.55vw, 21px);
@@ -169,7 +193,16 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
   border-radius: 3px;
   background: var(--ink-deep);
 }
-.real-footage figcaption { margin-top: 9px; color: var(--on-ink-muted); font-size: 13px; }
+.real-footage figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0 12px;
+  color: var(--on-ink-muted);
+  font-size: 13px;
+}
+.real-footage figcaption a { display: inline-flex; min-height: 44px; align-items: center; }
 .watch-button {
   position: absolute;
   right: clamp(15px, 4%, 32px);
@@ -207,6 +240,8 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
   justify-content: space-between;
   gap: 12px 24px;
 }
+
+.roster-note { margin-top: 8px; color: var(--muted); font-size: 14px; }
 
 .character-engine {
   display: flex;
@@ -336,12 +371,14 @@ nav a:hover, .index-detail:hover { text-decoration: underline; }
 .field-cases { margin: 0; padding: 0; list-style: none; }
 .field-cases li {
   display: grid;
-  grid-template-columns: minmax(105px, .23fr) minmax(0, 1fr);
-  gap: 8px 20px;
-  padding: 14px 0;
+  grid-template-columns: minmax(13em, .42fr) minmax(0, 1fr) max-content;
+  align-items: start;
+  gap: 6px 24px;
+  padding: 18px 0;
   border-top: 1px solid var(--line);
 }
-.field-cases h3 { font-size: clamp(18px, 2vw, 24px); }
+.field-cases h3 { color: var(--affinity); font-size: clamp(18px, 2vw, 24px); }
+.field-cases a { display: inline-flex; align-items: center; justify-self: start; min-height: 44px; gap: 10px; color: var(--affinity); font-size: 14px; font-weight: 650; }
 .field-cases p { max-width: 50em; font-size: 15px; }
 .field-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 17px; margin-top: 12px; }
 .field-actions a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -449,12 +486,18 @@ footer a { padding-block: 10px; }
 .index-entry p { max-width: 44em; margin: 6px 0 16px; }
 .index-detail { padding: 10px 4px; }
 
+@media (max-width: 900px) {
+  .field-cases li { grid-template-columns: minmax(11em, .38fr) minmax(0, 1fr); }
+  .field-cases a { grid-column: 2; }
+}
+
 @media (max-width: 700px) {
   .bar { min-height: 57px; }
   .brand span { display: none; }
   .bar nav { gap: 4px; }
   nav a { padding-inline: 5px; }
   .hero-layout { grid-template-columns: 1fr; gap: 22px; }
+  #copy-version { margin-left: 0; }
   .hero h1 { font-size: clamp(44px, 11.8vw, 67px); }
   .hero h1 span { display: inline; }
   .lead { max-width: 27em; margin-block: 10px 16px; }
@@ -472,6 +515,7 @@ footer a { padding-block: 10px; }
   .character-portrait { align-self: stretch; aspect-ratio: auto; border-radius: 3px 0 0 3px; }
   .character-info h3 { font-size: 25px; }
   .field-cases li { grid-template-columns: 1fr; }
+  .field-cases a { grid-column: 1; }
   .reference-layout { grid-template-columns: 1fr; }
   .film-meta { flex-direction: column; align-items: start; }
 }

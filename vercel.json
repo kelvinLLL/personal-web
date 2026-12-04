@@ -11,6 +11,10 @@
       "destination": "/arena/showcases/naruto-duel/play/index.html"
     },
     {
+      "source": "/arena/showcases/naruto-duel/versions/:version/play",
+      "destination": "/arena/showcases/naruto-duel/versions/:version/play/index.html"
+    },
+    {
       "source": "/arena/showcases",
       "destination": "/arena/showcases/index.html"
     },

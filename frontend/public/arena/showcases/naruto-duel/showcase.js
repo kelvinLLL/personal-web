@@ -170,6 +170,58 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && !el('screen').hidden) closeFilm();
 });
 
+const locationVersion = new URLSearchParams(location.search).get('version');
+const version = locationVersion === 'preview-3c57fc3' ? locationVersion : '0.1.0';
+const playPath = 'versions/' + version + '/play/';
+if (version === 'preview-3c57fc3') {
+  el('version-lead').textContent = '四位忍者在可破坏的 3D 庭院对练。用水刃切木、火幕封路、引力拔岩或木遁起树。';
+  el('tobirama-role').textContent = '远攻游走';
+  el('tobirama-primary').textContent = '水遁·水断波';
+  el('tobirama-secondary').textContent = '飞雷神·刻印';
+  el('field-guide-title').textContent = '历史试招';
+  document.querySelector('.roster-note').textContent = '四位忍者均可在历史试玩中选用。';
+  el('demo').replaceChildren(el('historical-footage').content.cloneNode(true));
+  el('version-cases').replaceChildren(el('historical-cases').content.cloneNode(true));
+}
+
+const versionLinks = document.querySelectorAll('[data-version]');
+function syncNavigation() {
+  const here = new URL(location.href);
+  for (const link of versionLinks) {
+    const destination = new URL(here);
+    destination.searchParams.set('version', link.dataset.version);
+    destination.hash = '';
+    link.href = destination.href;
+    if (link.dataset.version === version) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
+  // A base element keeps deployed asset URLs stable, so resolve in-page links against the actual location.
+  for (const link of document.querySelectorAll('a[data-section]')) {
+    const destination = new URL(here);
+    destination.hash = link.dataset.section;
+    link.href = destination.href;
+  }
+}
+for (const link of document.querySelectorAll('a[href^="#"]'))
+  link.dataset.section = link.getAttribute('href');
+syncNavigation();
+
+const copyVersion = el('copy-version');
+if (navigator.clipboard?.writeText) {
+  copyVersion.hidden = false;
+  copyVersion.addEventListener('click', async () => {
+    const share = new URL(location.href);
+    share.searchParams.set('version', version);
+    share.hash = '';
+    try {
+      await navigator.clipboard.writeText(share.href);
+      el('version-feedback').textContent = '已复制';
+    } catch {
+      el('version-feedback').textContent = '请从地址栏复制链接';
+    }
+  });
+}
+
 const footage = document.querySelector('#demo video');
 const playFootage = el('watch-footage');
 if (footage && playFootage) {
@@ -201,7 +253,7 @@ if (footage && playFootage) {
 
 const editionKey = 'arena-naruto-engine';
 const editions = Array.from(document.querySelectorAll('input[name="character-engine"]'));
-const playLinks = document.querySelectorAll('.character-link, .field-match');
+const playLinks = document.querySelectorAll('.character-link, .field-match, [data-edition]');
 
 function preferredEdition() {
   const query = new URLSearchParams(location.search).get('engine');
@@ -215,8 +267,8 @@ function preferredEdition() {
 function updatePlayLinks(edition) {
   for (const radio of editions) radio.checked = radio.value === edition;
   for (const link of playLinks) {
-    const target = new URL(link.href);
-    target.searchParams.set('engine', edition);
+    const target = new URL(playPath + new URL(link.href).search, document.baseURI);
+    target.searchParams.set('engine', link.dataset.edition || edition);
     link.href = target.href;
   }
 }
@@ -227,6 +279,7 @@ for (const radio of editions) {
     const here = new URL(location.href);
     here.searchParams.set('engine', radio.value);
     history.replaceState(history.state, '', here.href);
+    syncNavigation();
     try {
       sessionStorage.setItem(editionKey, radio.value);
     } catch {}

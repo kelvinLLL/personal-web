@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="icon" href="data:,">
+  <base href="/arena/showcases/naruto-duel/versions/preview-3c57fc3/play/">
+  <meta name="theme-color" content="#101d23">
+  <meta name="description" content="火影忍者术式对决的非官方试玩。选择长门、千手扉间、宇智波斑或千手柱间，在可破坏的采石庭院里交锋。">
+  <title>忍术对决 · Arena</title>
+  <link rel="stylesheet" href="lab.css?v=2d81dc6091bc">
+</head>
+<body>
+  <main class="lab" aria-label="忍术对决">
+    <canvas id="viewport" aria-label="可破坏的采石庭院。点击地面瞄准，拖拽查看场地。">
+      此试玩需要支持 Canvas 和 WebGL 的浏览器。
+    </canvas>
+    <video id="peer-video" class="peer-video" autoplay muted playsinline aria-hidden="true"></video>
+    <div class="shade" aria-hidden="true"></div>
+
+    <div class="hud" data-screen="title" data-in-lobby data-boot="loading">
+      <header class="top-bar">
+        <a class="back" href="/arena/showcases/naruto-duel/?version=preview-3c57fc3" aria-label="返回忍术对决"><span class="back-arrow" aria-hidden="true"></span><span>返回<span class="back-destination">忍术对决</span></span></a>
+        <div class="settings">
+          <button id="return-title" class="lobby-only" type="button">返回标题</button>
+          <button id="return-lobby" class="fight-only" type="button">重新选人</button>
+          <button id="reset" class="fight-only" type="button" aria-label="重置场地（R 键）" title="重置场地（R）">重置</button>
+          <button id="audio-toggle" type="button" aria-pressed="false" title="切换静音">静音</button>
+          <details id="peer-panel" class="peer-panel">
+            <summary aria-label="好友联机" aria-controls="peer-form"><span class="peer-word">好友</span>联机<span class="peer-dot" aria-hidden="true"></span></summary>
+            <section class="peer-form" id="peer-form" aria-labelledby="peer-title">
+              <h2 id="peer-title">好友联机</h2>
+              <p>浏览器直连，只共享游戏画面、按键与瞄准操作，无需麦克风。</p>
+              <p id="peer-status" role="status">创建邀请发给好友，或粘贴好友的邀请。</p>
+              <div id="peer-share" hidden>
+                <label for="peer-outgoing" id="peer-outgoing-label">邀请链接</label>
+                <textarea id="peer-outgoing" rows="2" readonly spellcheck="false"></textarea>
+                <button id="peer-copy" type="button">复制邀请</button>
+              </div>
+              <label for="peer-incoming" id="peer-incoming-label">邀请或应答</label>
+              <textarea id="peer-incoming" rows="2" maxlength="130000" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="粘贴邀请链接或应答码"></textarea>
+              <div class="peer-actions">
+                <button id="peer-create" type="button">创建邀请</button>
+                <button id="peer-connect" type="button" disabled>连接</button>
+                <button id="peer-end" type="button" hidden>断开</button>
+              </div>
+            </section>
+          </details>
+        </div>
+      </header>
+
+      <nav class="engine-options" aria-label="选择游戏引擎">
+        <a href="?engine=native" data-engine="native" aria-current="page">正式版</a>
+        <a href="?engine=lite" data-engine="lite">轻量试玩</a>
+      </nav>
+
+      <section class="title-screen" id="title-screen" aria-labelledby="title-heading">
+        <div class="title-copy">
+          <p id="title-edition" class="title-edition">正式版</p>
+          <h1 id="title-heading">忍术对决</h1>
+          <p class="title-lead">选一位忍者，在可破坏的采石庭院交锋。</p>
+          <button id="enter-lobby" type="button">开始选角</button>
+        </div>
+      </section>
+
+      <section class="lobby" id="lobby" aria-labelledby="lobby-title">
+        <div class="lobby-scroll">
+          <div class="lobby-stage">
+            <div class="lobby-intro">
+              <div>
+                <h1 id="lobby-title">选择忍者</h1>
+              </div>
+              <div class="lobby-setup">
+                <label for="mode">对战模式</label>
+                <select id="mode">
+                  <option value="rival" selected>人对脚本</option>
+                  <option value="sandbox">单人沙盒</option>
+                  <option value="local">同键盘双人</option>
+                  <option value="bots">脚本观战</option>
+                  <option value="online">好友联机</option>
+                </select>
+                <p id="lobby-mode-copy">你操控青席，预设脚本操控赤席。</p>
+              </div>
+            </div>
+            <div class="fighter-grid">
+              <section class="fighter-choice" id="lobby-fighter-a" aria-labelledby="fighter-label-a">
+                <header class="fighter-head">
+                  <label id="fighter-label-a" for="fighter-a">青席</label>
+                  <span class="fighter-owner" data-owner>你</span>
+                </header>
+                <select id="fighter-a"></select>
+                <div class="fighter-details" data-fighter-details></div>
+              </section>
+              <section class="fighter-choice" id="lobby-fighter-b" aria-labelledby="fighter-label-b">
+                <header class="fighter-head">
+                  <label id="fighter-label-b" for="fighter-b">赤席</label>
+                  <span class="fighter-owner" data-owner>脚本</span>
+                </header>
+                <select id="fighter-b"></select>
+                <div class="fighter-details" data-fighter-details></div>
+              </section>
+            </div>
+          </div>
+        </div>
+        <div class="lobby-foot">
+          <p id="lobby-feedback" role="status"></p>
+          <button id="start-match" type="button" disabled>进入战场</button>
+        </div>
+      </section>
+      <template id="fighter-detail-template">
+        <dl class="fighter-stats">
+          <div><dt>血量</dt><dd data-stat="maxHp"></dd></div>
+          <div><dt>移速</dt><dd data-stat="speed"></dd></div>
+          <div><dt>闪步距离</dt><dd data-stat="dashDistance"></dd></div>
+          <div><dt>闪步冷却</dt><dd data-stat="dashCooldown"></dd></div>
+        </dl>
+        <div class="fighter-skills">
+          <div class="fighter-skill" data-skill="primary">
+            <span>主术式</span>
+            <strong data-skill-name></strong>
+            <small data-skill-cooldown></small>
+            <p data-skill-description></p>
+          </div>
+          <div class="fighter-skill" data-skill="secondary">
+            <span>副术式</span>
+            <strong data-skill-name></strong>
+            <small data-skill-cooldown></small>
+            <p data-skill-description></p>
+          </div>
+        </div>
+      </template>
+
+      <div class="overview fight-only">
+        <div class="view-controls">
+          <button id="view-mode" type="button" aria-keyshortcuts="V" title="切换视角（V 键）">追随视角</button>
+          <p id="physics-backend" class="physics-backend"></p>
+        </div>
+        <div class="readout">
+          <output id="hp" class="match" aria-label="对局状态" aria-live="off">沙盒练习</output>
+          <dl class="telemetry">
+            <div>
+              <dt>术式</dt>
+              <dd id="phase">加载中</dd>
+            </div>
+            <div data-gravity-only hidden>
+              <dt>岩块</dt>
+              <dd id="mass">0</dd>
+            </div>
+            <div data-gravity-only hidden>
+              <dt>陨坑</dt>
+              <dd id="scars">0</dd>
+            </div>
+          </dl>
+          <p id="kit-status" class="kit-status" hidden></p>
+          <p id="field-status" class="kit-status" aria-label="战场变化" hidden></p>
+        </div>
+      </div>
+
+      <div class="bottom">
+        <p id="status" class="status" role="status">正在加载三维战场…</p>
+
+        <div class="controls fight-only">
+          <div class="instructions">
+            <p class="camera-help">点击瞄准 · 拖拽转向 · 滚轮缩放</p>
+            <p class="keyboard-help"><kbd>WASD</kbd> 移动 <kbd>空格</kbd> 跳跃 <kbd>左 Shift</kbd> 闪步 <kbd>V</kbd> 视角</p>
+            <p class="touch-help">点地面瞄准 · 拖动转视角</p>
+          </div>
+
+          <div id="pad" class="pad" role="group" aria-label="移动">
+            <button type="button" data-key="KeyW" aria-label="向前"><i class="direction up" aria-hidden="true"></i></button>
+            <button type="button" data-key="KeyA" aria-label="向左"><i class="direction left" aria-hidden="true"></i></button>
+            <button type="button" data-key="KeyS" aria-label="向后"><i class="direction down" aria-hidden="true"></i></button>
+            <button type="button" data-key="KeyD" aria-label="向右"><i class="direction right" aria-hidden="true"></i></button>
+          </div>
+
+          <div class="actions" role="group" aria-label="动作">
+            <button id="jump" type="button" aria-label="跳跃（空格键）">跳跃</button>
+            <button id="dash" type="button" aria-label="闪步（左 Shift 键）">闪步</button>
+            <button id="cast" class="cast skill-action" type="button">
+              <strong id="cast-name">主术式</strong>
+              <span>Q · 主术式</span>
+            </button>
+            <button id="special" class="special skill-action" type="button">
+              <strong id="special-name">副术式</strong>
+              <span>E · 副术式</span>
+            </button>
+          </div>
+        </div>
+
+        <footer class="footer fight-only">
+          <p class="mode-help local-help"><span id="red-skills">赤席</span> <kbd>方向键</kbd> 移动 <kbd>/</kbd> 跳跃 <kbd>Enter</kbd> 主术式 <kbd>右 Shift</kbd> 副术式</p>
+          <div class="credits">
+            <a href="https://naruto-official.com/" target="_blank" rel="noopener noreferrer">火影忍者版权</a>
+            <span><a href="https://patch.gg/games/blendi/small-magic" target="_blank" rel="noopener noreferrer">Small Magic v2.2.1</a> <a href="LICENSE-small-magic.txt" aria-label="Small Magic MIT 许可" target="_blank" rel="noopener noreferrer">MIT</a></span>
+            <a href="LICENSE-three.txt" target="_blank" rel="noopener noreferrer">Three.js MIT</a>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <noscript><p class="no-script">启用 JavaScript 后即可试玩。</p></noscript>
+  </main>
+  <script>
+    const hud = document.querySelector('.hud');
+    const engineOptions = document.querySelectorAll('.engine-options a');
+    const editionKey = 'arena-naruto-engine';
+    const modeFields = { 'fighter-a': 'fighter', 'fighter-b': 'opponent', mode: 'mode' };
+    function preferredEdition(query) {
+      if (query === 'lite' || query === 'native') return query;
+      try {
+        if (sessionStorage.getItem(editionKey) === 'lite') return 'lite';
+      } catch {}
+      return 'native';
+    }
+    function updateEngineOptions() {
+      const current = new URL(location.href);
+      const selected = preferredEdition(current.searchParams.get('engine'));
+      document.getElementById('title-edition').textContent = selected === 'lite' ? '轻量试玩' : '正式版';
+      if (hud.dataset.boot === 'ready') {
+        for (const [id, param] of Object.entries(modeFields)) {
+          const value = document.getElementById(id).value;
+          if (value) current.searchParams.set(param, value);
+        }
+      }
+      for (const option of engineOptions) {
+        const target = new URL(current);
+        target.searchParams.set('engine', option.dataset.engine);
+        option.href = target.href;
+        if (option.dataset.engine === selected) option.setAttribute('aria-current', 'page');
+        else option.removeAttribute('aria-current');
+      }
+    }
+    try {
+      sessionStorage.setItem(editionKey, preferredEdition(new URLSearchParams(location.search).get('engine')));
+    } catch {}
+    updateEngineOptions();
+    new MutationObserver(updateEngineOptions).observe(hud, { attributeFilter: ['data-boot'] });
+    hud.addEventListener('change', (event) => {
+      if (Object.hasOwn(modeFields, event.target.id)) updateEngineOptions();
+    });
+    window.addEventListener('hashchange', updateEngineOptions);
+    document.querySelector('.engine-options').addEventListener('pointerdown', updateEngineOptions);
+    document.querySelector('.engine-options').addEventListener('click', updateEngineOptions);
+    window.addEventListener('error', (event) => {
+      if (event.target?.id !== 'game-entry') return;
+      document.getElementById('phase').textContent = '加载失败';
+      document.getElementById('status').textContent = '游戏资源加载失败，请刷新页面后重试。';
+      hud.dataset.boot = 'failed';
+    }, true);
+  </script>
+  <script id="game-entry" type="module" src="game.js?v=fcafc2c9de0c"></script>
+</body>
+</html>
