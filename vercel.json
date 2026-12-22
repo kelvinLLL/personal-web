@@ -1,7 +1,28 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/game/showcase/:path*",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'" }
+      ]
+    }
+  ],
   "rewrites": [
+    {
+      "source": "/game/showcase",
+      "destination": "/game/showcase/index.html"
+    },
+    {
+      "source": "/game/showcase/versions/:version",
+      "destination": "/game/showcase/versions/:version/index.html"
+    },
+    {
+      "source": "/game/showcase/:path*",
+      "destination": "/game/showcase/:path*"
+    },
     {
       "source": "/ee/skill_flow/demo",
       "destination": "https://ee-skill-flow.pages.dev/"

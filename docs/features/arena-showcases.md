@@ -1,7 +1,36 @@
+---
+status: active
+entrypoints:
+  - /game/showcase
+  - /arena/showcases/
+hard_constraints:
+  - 只发布游戏分发文件，保留旧展示入口。
+design_notes:
+  - 静态文件随前端部署，版本路径固定。
+last_updated: 2026-12-22
+---
+
 # Arena 项目展示
 
-`/arena/showcases/` 列出已发布项目。火影忍者对战详情位于 `/arena/showcases/naruto-duel/`，`play/` 打开选角与 Small Magic MIT v2.2.1 对战场。首发长门、千手扉间、川木，各有独立生命、机动参数和两项忍术。支持沙盒、人机、本地双人、好友直连和 Bot 观战。访客只控制赤席，准备后房主开战。
+## Goal
 
-主站托管 Arena 仓库 `apps/showcases` 的静态发布物，公开游戏文件位于 `play/`，渲染与战斗源码、测试、上游归属留在 Arena 仓库。验收从父索引进入真实选角页，检查三种角色深链、两席对战、移动布局、录像、角色官方影像和静态资源。
+访客打开 `/game/showcase` 即可在浏览器里玩锋境，不依赖开发机在线。
 
-展示页美化版将三位忍者的实机画像和预选入口并列展示；桌面可比较角色，手机可按角色切换参考影像。静态发布包含 `naruto-duel/images/` 四张从本项目场景与模型渲染的图片。
+## Scope
+
+锋境 0.9.0 提供人机、同屏、练习、闯关和 Bot 观战。对局与回放只保存在页面内存中。原 `/arena/showcases/` 索引和忍者对决的版本、视频、正式版及轻量版独立保留。
+
+## File Structure
+
+- `frontend/public/game/showcase/index.html` 指向当前版本。
+- `frontend/public/game/showcase/versions/0.9.0/` 只包含发布入口、压缩脚本、样式、角色图集和许可证。
+- `vercel.json` 将稳定入口、版本入口和静态文件映射在主站通配路由之前。
+
+## Current Design
+
+发行包来自 Arena 仓库的术式对决工作区，由主站原样分发。开局、判定与 Bot 全部在浏览器执行。切换版本只需增加版本目录并更新稳定入口。回退时恢复旧入口。
+
+## Change Notes
+
+- 2026-12-22 新增独立的锋境静态入口，保留现有展示页。
+- 在 Arena 根目录执行 `npm run build:static --workspace @ega/arena-spell-duel`。发布新版本时从 `apps/arena-spell-duel/dist/game/showcase/` 仅同步对应版本目录和当前入口。检查主站构建产物与分发包一致，并用浏览器验证无后端的人机、同屏、触屏练习和固定种子复盘。
