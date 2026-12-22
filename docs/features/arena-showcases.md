@@ -18,12 +18,12 @@ last_updated: 2026-12-22
 
 ## Scope
 
-锋境 0.9.0 提供人机、同屏、练习、闯关和 Bot 观战。对局与回放只保存在页面内存中。原 `/arena/showcases/` 索引和忍者对决的版本、视频、正式版及轻量版独立保留。
+锋境 0.9.1 提供人机、同屏、练习、闯关和 Bot 观战。对局与回放只保存在页面内存中。原 `/arena/showcases/` 索引和忍者对决的版本、视频、正式版及轻量版独立保留。
 
 ## File Structure
 
 - `frontend/public/game/showcase/index.html` 指向当前版本。
-- `frontend/public/game/showcase/versions/0.9.0/` 只包含发布入口、压缩脚本、样式、角色图集和许可证。
+- `frontend/public/game/showcase/versions/<版本>/` 只包含发布入口、压缩脚本、样式、角色图集和许可证。
 - `vercel.json` 将稳定入口、版本入口和静态文件映射在主站通配路由之前。
 
 ## Current Design
@@ -31,6 +31,8 @@ last_updated: 2026-12-22
 发行包来自 Arena 仓库的术式对决工作区，由主站原样分发。开局、判定与 Bot 全部在浏览器执行。切换版本只需增加版本目录并更新稳定入口。回退时恢复旧入口。
 
 ## Change Notes
+
+- 2026-12-22 发布 0.9.1。单人默认自动瞄准，键鼠自由瞄准可选。保留 0.9.0 的固定地址。
 
 - 2026-12-22 新增独立的锋境静态入口，保留现有展示页。
 - 在 Arena 根目录执行 `npm run build:static --workspace @ega/arena-spell-duel`。发布新版本时从 `apps/arena-spell-duel/dist/game/showcase/` 仅同步对应版本目录和当前入口。检查主站构建产物与分发包一致，并用浏览器验证无后端的人机、同屏、触屏练习和固定种子复盘。

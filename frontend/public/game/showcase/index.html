@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <base href="/game/showcase/versions/0.9.0/" />
+    <base href="/game/showcase/versions/0.9.1/" />
     <meta name="robots" content="noindex" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -118,7 +118,8 @@
           </div>
         </div>
         <footer>
-          <span><b id="edition">锋境</b>　 ·　 网页版　 /　 0.9.0</span
+          <span><b id="edition">锋境</b>　 ·　 网页版　 /　 0.9.1</span
+          ><button type="button" id="inputMode" hidden aria-label="切换瞄准方式"></button
           ><span id="helpText">WASD 移动　 ·　 鼠标瞄准　 ·　 空格闪步</span>
         </footer>
       </section>
@@ -140,7 +141,7 @@
           攻击范围在地上展开，亮边到达边界时出手。虚线标出投射路径，飞弹碰到对手才造成伤害。金色纹路是地面技。闪现会沿移动方向瞬移，停步时朝瞄准方向。闪现有
           0.16 秒避伤，可以取消收招，不能取消起手。支持提前 180
           毫秒按键。穿影途中可先按背刺，突刺命中前一刻或收招中可先按架反，动作结束后接招。按 C
-          锁定自动瞄准，点击战场恢复鼠标瞄准。
+          切换自动锁定和自由瞄准。
         </p>
         <p>
           <b>剑士</b>　架反有 0.40 秒，能格挡横扫和突刺，近身时自动还击。弹回的星弹多造成 7
@@ -187,8 +188,8 @@
       </div>
       <h3>近战与远攻</h3>
       <p>
-        单人移动鼠标手动瞄准，按 C
-        切回自动朝向。双人和触屏自动朝向对手。近战有短暂前摇，贴脸时留心对方的护罩。
+        <span id="legacyAim">单人移动鼠标瞄准，按 C 切回自动朝向。</span
+        >双人和触屏自动朝向对手。近战有短暂前摇，贴脸时留心对方的护罩。
       </p>
       <div id="classicGuide">
         <h3>回刃 · F</h3>
