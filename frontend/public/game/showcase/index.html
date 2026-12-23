@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <base href="/game/showcase/versions/0.11.0/" />
+    <base href="/game/showcase/versions/0.12.0/" />
     <meta name="robots" content="noindex" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -33,6 +33,7 @@
         </div>
         <div class="cutin blue" aria-hidden="true"><i></i><b></b></div>
         <div class="cutin red" aria-hidden="true"><i></i><b></b></div>
+        <div id="equipped" hidden></div>
         <div id="aimMode" hidden></div>
         <div id="coach" hidden></div>
         <div id="readout" hidden></div>
@@ -86,6 +87,14 @@
                 <option value="">自由练习</option>
               </select>
             </div>
+            <div class="option" id="pathOption" hidden>
+              <label for="path">路线</label>
+              <select id="path">
+                <option value="short">三关试炼</option>
+                <option value="classic">经典六关</option>
+              </select>
+            </div>
+            <div id="itinerary" hidden></div>
             <div class="option" id="difficulty">
               <label for="level">对手</label>
               <div id="levels">
@@ -127,7 +136,7 @@
           </div>
         </div>
         <footer>
-          <span><b id="edition">锋境</b>　 ·　 网页版　 /　 0.11.0</span
+          <span><b id="edition">锋境</b>　 ·　 网页版　 /　 0.12.0</span
           ><span id="helpText">WASD 八方向　 ·　 J K L 出招　 ·　 空格闪现</span>
         </footer>
       </section>
