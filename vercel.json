@@ -3,6 +3,13 @@
   "outputDirectory": "dist",
   "headers": [
     {
+      "source": "/game/wanna-duel/:path*",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'none'; img-src 'self' data:; media-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'" }
+      ]
+    },
+    {
       "source": "/game/showcase/:path*",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
@@ -10,11 +17,17 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/game/showcase", "destination": "/game/wanna-duel/play/", "permanent": false },
+    { "source": "/game/showcase/index.html", "destination": "/game/wanna-duel/play/", "permanent": false }
+  ],
   "rewrites": [
-    {
-      "source": "/game/showcase",
-      "destination": "/game/showcase/index.html"
-    },
+    { "source": "/game/wanna-duel", "destination": "/game/wanna-duel/index.html" },
+    { "source": "/game/wanna-duel/play", "destination": "/game/wanna-duel/play/index.html" },
+    { "source": "/game/wanna-duel/changelogs", "destination": "/game/wanna-duel/changelogs/index.html" },
+    { "source": "/game/wanna-duel/showcases", "destination": "/game/wanna-duel/showcases/index.html" },
+    { "source": "/game/wanna-duel/versions/:version", "destination": "/game/wanna-duel/versions/:version/index.html" },
+    { "source": "/game/wanna-duel/:path*", "destination": "/game/wanna-duel/:path*" },
     {
       "source": "/game/showcase/versions/:version",
       "destination": "/game/showcase/versions/:version/index.html"
