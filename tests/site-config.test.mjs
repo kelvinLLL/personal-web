@@ -105,9 +105,12 @@ test('vercel.json serves each game prototype as static pages that cannot connect
       assert.equal(rewrites[at].destination, `${folder}${page}/index.html`);
     }
     const policy = headers
-      .find((rule) => rule.source === `${folder}/:path*`)
+      .find((rule) => rule.source === `${folder}(/.*)?`)
       ?.headers.find((header) => header.key === 'Content-Security-Policy')?.value;
-    assert.ok(policy?.includes("default-src 'self'") && policy.includes("connect-src 'none'"), `${folder} has its policy`);
+    assert.ok(
+      policy?.includes("default-src 'self'") && policy.includes("connect-src 'none'"),
+      `${folder} has its policy on every address, with or without a closing slash`,
+    );
     await fs.access(path.join(ROOT_DIR, 'frontend/public', folder, 'play/index.html'));
   }
 });
