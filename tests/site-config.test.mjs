@@ -89,3 +89,25 @@ test('vercel.json rewrites preserve static sub-app passthroughs plus SPA fallbac
   const fallback = rewrites[rewrites.length - 1];
   assert.equal(fallback.destination, '/index.html', 'last rewrite must be SPA fallback');
 });
+
+test('vercel.json serves each game prototype as static pages that cannot connect anywhere', async () => {
+  const fs = await import('node:fs/promises');
+  const path = await import('node:path');
+  const { ROOT_DIR } = await import('../scripts/lib/site-config.mjs');
+  const { headers, rewrites } = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+  const fallbackAt = rewrites.findIndex((rule) => rule.source === '/(.*)');
+
+  for (const name of ['pump', 'gavel', 'harvest']) {
+    const folder = `/game/${name}`;
+    for (const page of ['', '/play', '/changelogs', '/versions/:version']) {
+      const at = rewrites.findIndex((rule) => rule.source === folder + page);
+      assert.ok(at >= 0 && at < fallbackAt, `${folder}${page} is routed before the SPA fallback`);
+      assert.equal(rewrites[at].destination, `${folder}${page}/index.html`);
+    }
+    const policy = headers
+      .find((rule) => rule.source === `${folder}/:path*`)
+      ?.headers.find((header) => header.key === 'Content-Security-Policy')?.value;
+    assert.ok(policy?.includes("default-src 'self'") && policy.includes("connect-src 'none'"), `${folder} has its policy`);
+    await fs.access(path.join(ROOT_DIR, 'frontend/public', folder, 'play/index.html'));
+  }
+});

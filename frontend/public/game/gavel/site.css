@@ -1,0 +1,45 @@
+/* The home page and changelog of a published game. Colours as in shared/present/theme.css. */
+:root { --ink: #2b2a33; --soft: #6a6458; --line: #dcd2c0; --page: #f4efe6; --card: #fffaf0; --accent: #1f7a83; --radius: 10px; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 17px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--ink); background: var(--page); }
+a { color: var(--accent); }
+.wrap { max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+header { background: var(--card); border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-height: 60px; }
+.brand { display: inline-flex; align-items: baseline; gap: 8px; color: var(--ink); text-decoration: none; font-size: 19px; }
+.brand i { font-style: normal; font-size: 13px; color: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 0 8px; }
+nav { display: flex; gap: 18px; flex: 1; }
+nav a { color: var(--soft); text-decoration: none; }
+nav a[aria-current=page] { color: var(--ink); font-weight: 600; }
+.start { display: inline-block; padding: 8px 22px; border-radius: var(--radius); background: var(--accent); color: #fff; font-weight: 700; text-decoration: none; }
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding-top: 48px; padding-bottom: 32px; }
+h1 { margin: 0; font-size: 44px; line-height: 1.2; }
+.pitch { margin: 14px 0 0; font-size: 20px; color: var(--soft); }
+.cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 28px; }
+.cta .start { padding: 12px 34px; font-size: 20px; }
+#art { aspect-ratio: 1; max-height: 380px; border-radius: var(--radius); background: radial-gradient(circle at 50% 62%, var(--card), #eadfcb); }
+
+.notes { padding-bottom: 56px; }
+h2 { margin: 0 0 8px; font-size: 22px; }
+.notes ul { margin: 0; padding-left: 1.3em; }
+.notes li { margin: 6px 0; }
+
+.log { padding-top: 40px; padding-bottom: 56px; }
+.log article { display: grid; grid-template-columns: 150px 1fr; gap: 20px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); }
+.log article > div:first-child { display: grid; align-content: start; gap: 4px; }
+.version { font-size: 22px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.log strong { font-size: 13px; color: var(--accent); }
+time { color: var(--soft); }
+.log p { margin: 6px 0; }
+
+footer { border-top: 1px solid var(--line); background: var(--card); }
+footer .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; min-height: 56px; color: var(--soft); }
+
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; padding-top: 28px; }
+  h1 { font-size: 34px; }
+  #art { max-height: 260px; }
+  .log article { grid-template-columns: 1fr; gap: 8px; }
+}

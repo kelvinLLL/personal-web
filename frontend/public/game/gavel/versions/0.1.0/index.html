@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta name="robots" content="noindex">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>清空庄园</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./shared/present/theme.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-phase="choose">
+  <header>
+    <div class="debt">
+      <strong id="debt-text"></strong>
+      <div class="bar"><div id="debt-bar"></div></div>
+    </div>
+    <span id="lots-left"></span>
+    <span id="wallet"></span>
+    <button id="mute" type="button">声音：开</button>
+  </header>
+
+  <main>
+    <div id="coach-row"><p id="coach" class="coach" aria-live="polite"></p></div>
+
+    <section id="left">
+      <div id="board" class="moving-only"></div>
+      <div id="choices"></div>
+    </section>
+
+    <section id="stage">
+      <p id="sale"></p>
+      <p id="lot-line"></p>
+      <p id="bid"></p>
+      <p id="chant"></p>
+      <div id="hazard"><span id="hazard-text"></span><div class="bar"><div id="hazard-bar"></div></div></div>
+      <div id="room">
+        <div id="scene"></div>
+        <div id="paddles"></div>
+        <div id="door"></div>
+        <span id="leader-tag" hidden></span>
+      </div>
+      <button id="gavel" class="primary" type="button">敲槌</button>
+      <p class="hint">也可以按空格键</p>
+    </section>
+
+    <section id="right">
+      <h2>添置</h2>
+      <div id="shop"></div>
+      <fieldset id="assistant" hidden>
+        <legend>助手的规矩</legend>
+        <label>代拍 <select id="threshold"></select></label>
+        <label>喊到<span class="moving-only">行情价</span><span class="fixed-only">估价</span>的 <output id="percent-text"></output> 就敲
+          <input id="percent" type="range" step="5">
+        </label>
+        <p class="hint">没喊到的话，“两次”时敲</p>
+      </fieldset>
+    </section>
+  </main>
+
+  <footer>
+    <span id="session"></span>
+    <button data-export="current" type="button">导出日志</button>
+    <button data-export="previous" type="button" hidden>导出上一局日志</button>
+  </footer>
+
+  <div id="intro" class="overlay">
+    <div class="card">
+      <h1>清空庄园</h1>
+      <p>庄园欠着债，要卖 36 件拍品来还：先点「拍这件」，再在出价最高时敲槌。</p>
+      <button id="start" class="primary" type="button">开始</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card">
+      <h1 id="result"></h1>
+      <p id="result-detail"></p>
+      <h2>还想接着玩吗？</h2>
+      <div id="answers">
+        <button data-answer="yes" type="button">想</button>
+        <button data-answer="no" type="button">不想</button>
+      </div>
+      <p id="thanks" hidden>记下了，谢谢。</p>
+      <button data-export="current" type="button">导出日志</button>
+    </div>
+  </div>
+
+  <script type="module" src="./src/ui.js"></script>
+</body>
+</html>
