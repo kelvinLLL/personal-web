@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <base href="/game/wanna-duel/versions/0.19.1/" />
+    <meta name="robots" content="noindex" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>过两招 Wanna Spar?</title>
+    <meta name="theme-color" content="#11151b" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./display-panel.css" />
+    <link rel="stylesheet" href="./guild-book.css" />
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <main id="stage">
+      <canvas id="world" aria-label="对决，三维战场"></canvas
+      ><canvas id="overlay" width="1600" height="900"></canvas>
+      <div id="hud" hidden>
+        <section id="vitals">
+          <div class="fighter"></div>
+          <div id="timer">
+            <strong>60</strong><small id="round"></small>
+            <div id="equipped" hidden></div>
+          </div>
+          <div class="fighter"></div>
+        </section>
+        <div id="trainingBar" hidden>
+          <b id="assistName"></b><button id="assistPace">0.5×</button><button id="exitRetry">返回原局</button>
+        </div>
+        <div id="drill" hidden>
+          <select id="preview" aria-label="练习场技能范围预览" hidden></select>
+          <button id="dummy" aria-pressed="false">木桩投掷</button>
+          <button id="pace">1×</button><button id="reset">重置</button> <span id="record"></span>
+        </div>
+        <div class="cutin blue" aria-hidden="true"><i></i><b></b></div>
+        <div class="cutin red" aria-hidden="true"><i></i><b></b></div>
+        <div id="aimMode" hidden></div>
+        <div id="coach" hidden></div>
+        <div id="readout" hidden></div>
+        <div id="callout" role="status"></div>
+        <div id="commands">
+          <div class="keys"></div>
+          <button id="pause" aria-label="暂停">Ⅱ</button>
+          <div class="keys"></div>
+        </div>
+        <div id="stick" hidden><i></i></div>
+        <div id="replayBar" hidden>
+          <button id="frameBack" aria-label="后退一步" hidden>−1 帧</button><button id="play">暂停</button
+          ><input type="range" id="seek" min="0" value="0" aria-label="回放时间" /><button id="rate">
+            1×</button
+          ><button id="frameNext" aria-label="前进一步" hidden>+1 帧</button
+          ><output id="frameTime" hidden></output><button id="leave">返回</button>
+        </div>
+      </div>
+      <div id="announce" hidden></div>
+      <section id="home">
+        <header>
+          <div class="mark"><i id="seal">界</i> ARENA <span>/</span><b id="brand">术式对决</b></div>
+          <div class="tools">
+            <a id="storyEntry" hidden>长安夜话　↗</a>
+            <a id="siteHome" href="/game/wanna-duel/" hidden>官网 ↗</a>
+            <button id="skillBook" hidden>招式图鉴</button><button id="guide">操作指南</button
+            ><button id="dev">Dev 面板</button><button id="full">全屏</button>
+          </div>
+        </header>
+        <div id="select">
+          <aside>
+            <h1><b id="title">过两招</b><span id="badge">术战</span></h1>
+            <p id="subtitle" class="subtitle">KAZEKIRI　 /　 SHINOBI DUEL</p>
+            <div id="modes">
+              <button data-mode="solo">人机</button><button data-mode="trial">闯关</button
+              ><button data-mode="trial" id="rogueMode" hidden>地宫</button
+              ><button data-mode="local">双人</button><button data-mode="watch">观战</button
+              ><button data-mode="training">练习</button>
+            </div>
+            <div class="option" hidden>
+              <label for="lesson">拆招练习</label
+              ><select id="lesson">
+                <option value="">自由练习</option>
+              </select>
+            </div>
+            <div id="itinerary" hidden></div>
+            <div class="option" id="difficulty">
+              <label for="level">对手</label>
+              <div id="levels">
+                <select id="blueLevel" aria-label="青席档位" hidden></select
+                ><select id="level" aria-label="对手档位">
+                  <option>入门</option>
+                  <option selected>标准</option>
+                  <option>高手</option>
+                </select>
+              </div>
+            </div>
+            <div id="inputMode" hidden role="group" aria-label="移动方式">
+              <span>移动方式</span>
+              <button type="button" data-control="wasd">WASD · 纯键盘</button>
+              <button type="button" data-control="point">右键点地</button>
+            </div>
+            <button class="primary" id="start" disabled>准备中</button>
+            <button id="mentor" hidden>大剑士对剑士　·　半速带练 ↗</button>
+            <p id="hint"></p>
+          </aside>
+          <div id="roster">
+            <div class="seats"><button id="p1"></button><b>VS</b><button id="p2"></button></div>
+            <div id="cards"></div>
+            <div id="description"></div>
+          </div>
+        </div>
+        <footer>
+          <span><b id="edition">过两招</b>　 ·　 网页版　 /　 0.19.1</span
+          ><span id="helpText">WASD 八方向　 ·　 J K L 出招　 ·　 空格闪现</span>
+        </footer>
+      </section>
+      <div id="error" hidden role="alert"></div>
+    </main>
+    <div id="devOptions" hidden>
+      <div id="devMatch">
+        <div class="option" id="lookOption" hidden>
+          <label for="look">人物造型</label>
+          <select id="look">
+            <option value="classic">经典</option>
+            <option value="tang">长安 · 立体试装</option>
+          </select>
+        </div>
+        <div class="option">
+          <label for="map">战场</label
+          ><select id="map">
+            <option>枫庭 · 夕照</option>
+            <option>月渡 · 夜灯</option>
+            <option>雪见 · 初雪</option>
+            <option>天际 · 霓虹夜</option>
+          </select>
+        </div>
+        <div class="option" id="profiles">
+          <span>打法</span>
+          <div>
+            <select id="blueBot" aria-label="青席打法"></select
+            ><select id="redBot" aria-label="赤席打法"></select>
+          </div>
+        </div>
+        <div class="option">
+          <label for="format">赛制</label
+          ><select id="format">
+            <option>一局定胜负</option>
+            <option selected>三局两胜</option>
+          </select>
+        </div>
+      </div>
+      <div class="dev-tools">
+        <button id="sound">音效 开</button><a id="previous" href="?pack=echo">蚀界</a>
+        <a id="switch" href="?pack=classic">风切原版 ↗</a>
+      </div>
+    </div>
+    <dialog id="book">
+      <button class="close" aria-label="关闭">×</button>
+      <h2>对决指南</h2>
+      <p>
+        每局 60 秒。击倒对手，或在时间耗尽时保留更高的生命比例。每 11 秒，场中会出现金色补给，<span
+          id="supply"
+          >恢复 10 点生命并积攒 20 点奥义。</span
+        >
+      </p>
+      <div id="bindings"></div>
+      <div id="guildGuide" hidden>
+        <h3>地宫 · 四室</h3>
+        <p>
+          前三室各有一根金纹石柱。击碎后走近拾取密钥，胜利后可进入密室。密室可以恢复 30
+          点生命，或选择只在下室生效的祝福。可直接选门放弃探索。
+        </p>
+        <p>
+          击倒守将即可清场。爆萤贴身后自爆，红圈伤害双方；灯灵沿紫线射击。普攻和技能都能打小怪，飞弹会穿过它们。提前击破可恢复
+          10 点生命，附近的守将会受 22 点伤害。
+        </p>
+        <p>
+          第二室清场后可淬炼一次。双星弩每两次普攻追加两箭，持有扇火时变四箭；月落让闪现落地产生震击，持有星轮时范围更大。先取得强化或先取得遗物都能激活。
+        </p>
+        <p>
+          血量带入下一室，胜后选一道门。每室可踩一次绿圈，恢复 25
+          点生命并清除敌方飞弹。泉门多回血，焰门提供进攻遗物，但敌人会召唤弹幕。金色虚线亮起后离开射线，利用掩体、架反或闪现避弹。守关者半血后弹幕升级，每轮可满血复生一次。
+        </p>
+        <h3>读招与反制</h3>
+        <p>
+          攻击范围在地上展开，亮边到达边界时出手。虚线标出投射路径，飞弹碰到对手才造成伤害。金色纹路是地面技。闪现沿瞄准方向。键盘模式用方向键定向，点地模式用鼠标选落点。闪现有
+          0.16 秒避伤，可以取消收招，不能取消起手。支持提前 180
+          毫秒按键。穿影途中可先按背刺，突刺命中前一刻或收招中可先按架反，动作结束后接招。开局前选择移动方式，本局内保持不变。位移技会取消旧的移动指令。
+        </p>
+        <p>
+          <b>剑士</b>　架反有 0.40 秒，能格挡横扫和突刺，近身时自动还击。弹回的星弹多造成 7
+          点伤害。遇到地面技或斥环就躲开。
+        </p>
+        <p>
+          <b>大剑士</b>　跳劈起跳后能躲地面技、快斩和横扫。小心突刺、星弹和斥环。裂地出手慢，可先逼出闪现。
+        </p>
+        <p>
+          <b>法师</b>　落星在起手时锁定地面，能越过掩体。等对手起跳再用斥环打断，击落多造成 8
+          点伤害。星弹会被掩体吸收。
+        </p>
+        <p>
+          <b>弓箭手</b>　穿林箭蓄力 0.6 秒，穿过一层掩体后少打 9
+          点。前半段可按职业技改用后跳跃射，两招都进冷却。法师能把你从空中打落。
+        </p>
+        <p>
+          <b>刺客</b>　穿影可以越过对手，遇到掩体会停下。红圈暴露落点。背刺在起手近身或命中时位于背后 120°
+          内，多打 21 点，仍能被架反或闪避。
+        </p>
+        <p>
+          <b>盾卫</b>　举盾 0.78 秒，抵挡正面 130°
+          内的箭、星弹和刀剑，地面技及斥环能绕过盾牌。挡住后可以立即转盾冲，收盾时仍可接招，冲撞到墙或掩体多打
+          12 点。盾冲撞中可打断尚在蓄力的地面技，冲锋时失去防护。
+        </p>
+        <h3>练习</h3>
+        <p>
+          用「预览」对照每招的实际范围，虚线和箭头显示路径。可选七项拆招练习。按 T
+          让木桩循环放重招，穿影破盾专项改为举盾。再按一次停止。选法师当木桩，用大剑士练跳劈避开金圈。R
+          重开，可切半速或四分之一速。
+        </p>
+      </div>
+      <div id="artsGuide">
+        <h3>蚀界 · 本命技 F</h3>
+        <p>
+          曜衡向星锚跃迁，落点被敌人贴住时不能传送。炉铠用拳头、短铳打出两次命中，随后泄压震退敌人。纸鸢把落空的双羽变成延迟出击的纸巢。双羽命中留下
+          1.8 秒羽印，纸鹤破印额外造成 7 点伤害，成功弹反可清除羽印。锚点和羽刃各保留 4 秒。
+        </p>
+        <h3>破招</h3>
+        <p>
+          曜衡的星盘吸收敌方普攻弹。光轨一旦亮起就不会转向，向侧面闪或躲到掩体背后。炉铠冲拳命中后 0.7
+          秒内接近战会触发重击，弹反第一拳可以打断。纸鸢的纸鹤出巢后沿直线飞行，近战能拆巢，弹反可反射纸鹤。
+        </p>
+      </div>
+      <h3>近战与远攻</h3>
+      <p>
+        <span id="legacyAim">单人移动鼠标瞄准，按 C 切回自动朝向。</span
+        ><span id="aimHelp">同屏双人用各自方向键控制朝向。触屏点地瞄准，用摇杆移动并调整朝向。</span
+        >近战有短暂前摇，贴脸时留心对方的护罩。
+      </p>
+      <div id="classicGuide">
+        <h3>回刃 · F</h3>
+        <p>
+          手里剑打空或击中石灯会留在场上 4 秒，最多保留两枚。绕到对手另一侧，在虚线穿过敌人变成金色时按
+          F，金线表示此刻对齐，石灯、走位和弹反都能阻止命中。
+        </p>
+      </div>
+      <div id="oldGuide">
+        <h3>反制与奥义</h3>
+        <p>
+          短按可提前 120 毫秒输入，按住投掷或近战会连发。弹反持续 0.32
+          秒，能打回飞行物、震住近战攻击者并刷新闪步。闪步时可以穿过来袭的招式。命中、受击与弹反都会蓄积奥义，一次防守只奖励一次。掩体能挡飞行物，也能被劈碎。
+        </p>
+      </div>
+      <p>Esc 暂停　·　练习 R 重开　·　T 切换木桩攻击。横屏触摸时拖动左侧摇杆，点右下角出招。</p>
+      <button class="primary closeBook">明白了</button>
+    </dialog>
+    <dialog id="panel">
+      <small id="tag"></small>
+      <h2 id="heading"></h2>
+      <div id="summary"></div>
+      <div id="actions"></div>
+    </dialog>
+  </body>
+</html>
