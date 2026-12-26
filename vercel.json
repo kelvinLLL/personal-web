@@ -3,27 +3,6 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/game/pump(/.*)?",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'" }
-      ]
-    },
-    {
-      "source": "/game/gavel(/.*)?",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'" }
-      ]
-    },
-    {
-      "source": "/game/harvest(/.*)?",
-      "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Content-Security-Policy", "value": "default-src 'self'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; style-src 'self' 'unsafe-inline'" }
-      ]
-    },
-    {
       "source": "/game/wanna-duel/:path*",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
@@ -43,21 +22,6 @@
     { "source": "/game/showcase/index.html", "destination": "/game/wanna-duel/play/", "permanent": false }
   ],
   "rewrites": [
-    { "source": "/game/pump", "destination": "/game/pump/index.html" },
-    { "source": "/game/pump/play", "destination": "/game/pump/play/index.html" },
-    { "source": "/game/pump/changelogs", "destination": "/game/pump/changelogs/index.html" },
-    { "source": "/game/pump/versions/:version", "destination": "/game/pump/versions/:version/index.html" },
-    { "source": "/game/pump/:path*", "destination": "/game/pump/:path*" },
-    { "source": "/game/gavel", "destination": "/game/gavel/index.html" },
-    { "source": "/game/gavel/play", "destination": "/game/gavel/play/index.html" },
-    { "source": "/game/gavel/changelogs", "destination": "/game/gavel/changelogs/index.html" },
-    { "source": "/game/gavel/versions/:version", "destination": "/game/gavel/versions/:version/index.html" },
-    { "source": "/game/gavel/:path*", "destination": "/game/gavel/:path*" },
-    { "source": "/game/harvest", "destination": "/game/harvest/index.html" },
-    { "source": "/game/harvest/play", "destination": "/game/harvest/play/index.html" },
-    { "source": "/game/harvest/changelogs", "destination": "/game/harvest/changelogs/index.html" },
-    { "source": "/game/harvest/versions/:version", "destination": "/game/harvest/versions/:version/index.html" },
-    { "source": "/game/harvest/:path*", "destination": "/game/harvest/:path*" },
     { "source": "/game/wanna-duel", "destination": "/game/wanna-duel/index.html" },
     { "source": "/game/wanna-duel/play", "destination": "/game/wanna-duel/play/index.html" },
     { "source": "/game/wanna-duel/changelogs", "destination": "/game/wanna-duel/changelogs/index.html" },
