@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <base href="/game/wanna-duel/versions/0.19.1/" />
+    <base href="/game/wanna-duel/versions/0.20.0/" />
     <meta name="robots" content="noindex" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
@@ -27,7 +27,7 @@
           <div class="fighter"></div>
         </section>
         <div id="trainingBar" hidden>
-          <b id="assistName"></b><button id="assistPace">0.5×</button><button id="exitRetry">返回原局</button>
+          <b id="assistName"></b><button id="assistPace">0.5×</button><button id="graduate" hidden>原速开新局 →</button><button id="exitRetry">返回原局</button>
         </div>
         <div id="drill" hidden>
           <select id="preview" aria-label="练习场技能范围预览" hidden></select>
@@ -56,13 +56,30 @@
       </div>
       <div id="announce" hidden></div>
       <section id="home">
+        <section id="firstSpar" hidden aria-labelledby="firstTitle">
+          <div class="firstArt" aria-hidden="true"><i></i><i></i></div>
+          <div class="firstIntro">
+            <div class="firstEdition">过两招　 /　第一场实战　 /　Level 1</div>
+            <h2 id="firstTitle">避开这一剑</h2>
+            <div class="firstPair"><b>你 · 大剑士</b><i>对</i><b>剑士 · 陪练</b></div>
+            <p id="firstTip"></p>
+            <div id="firstControls" role="group" aria-label="移动方式">
+              <button data-scheme="wasd">WASD · 纯键盘</button><button data-scheme="point">右键点地</button>
+            </div>
+            <div class="firstActions">
+              <button id="startHalf">半速带练　→</button>
+              <button id="startOne">原速打一局</button>
+            </div>
+            <button id="allFighters">自由选角　↗</button>
+          </div>
+        </section>
         <header>
           <div class="mark"><i id="seal">界</i> ARENA <span>/</span><b id="brand">术式对决</b></div>
           <div class="tools">
             <a id="storyEntry" hidden>长安夜话　↗</a>
             <a id="siteHome" href="/game/wanna-duel/" hidden>官网 ↗</a>
             <button id="skillBook" hidden>招式图鉴</button><button id="guide">操作指南</button
-            ><button id="dev">Dev 面板</button><button id="full">全屏</button>
+            ><button id="dev">设置</button><button id="full">全屏</button>
           </div>
         </header>
         <div id="select">
@@ -109,7 +126,7 @@
           </div>
         </div>
         <footer>
-          <span><b id="edition">过两招</b>　 ·　 网页版　 /　 0.19.1</span
+          <span><b id="edition">过两招</b>　 ·　 网页版　 /　 0.20.0</span
           ><span id="helpText">WASD 八方向　 ·　 J K L 出招　 ·　 空格闪现</span>
         </footer>
       </section>
