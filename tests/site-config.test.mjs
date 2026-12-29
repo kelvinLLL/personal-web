@@ -89,3 +89,21 @@ test('vercel.json rewrites preserve static sub-app passthroughs plus SPA fallbac
   const fallback = rewrites[rewrites.length - 1];
   assert.equal(fallback.destination, '/index.html', 'last rewrite must be SPA fallback');
 });
+
+test('vercel.json forwards the game investigation site to the same path on its Pages project', async () => {
+  const fs = await import('node:fs/promises');
+  const path = await import('node:path');
+  const { ROOT_DIR } = await import('../scripts/lib/site-config.mjs');
+  const { rewrites } = JSON.parse(await fs.readFile(path.join(ROOT_DIR, 'vercel.json'), 'utf8'));
+  const fallbackAt = rewrites.findIndex((rule) => rule.source === '/(.*)');
+  const origin = 'https://investigation-game.pages.dev';
+
+  for (const [source, destination] of [
+    ['/investigation/game', '/investigation/game'],
+    ['/investigation/game/(.*)', '/investigation/game/$1'],
+  ]) {
+    const at = rewrites.findIndex((rule) => rule.source === source);
+    assert.ok(at >= 0 && at < fallbackAt, `${source} is routed before the SPA fallback`);
+    assert.equal(rewrites[at].destination, origin + destination);
+  }
+});

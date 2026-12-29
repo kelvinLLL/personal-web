@@ -41,6 +41,14 @@
       "destination": "https://ee-skill-flow.pages.dev/"
     },
     {
+      "source": "/investigation/game",
+      "destination": "https://investigation-game.pages.dev/investigation/game"
+    },
+    {
+      "source": "/investigation/game/(.*)",
+      "destination": "https://investigation-game.pages.dev/investigation/game/$1"
+    },
+    {
       "source": "/arena/showcases/naruto-duel/play",
       "destination": "/arena/showcases/naruto-duel/play/index.html"
     },
